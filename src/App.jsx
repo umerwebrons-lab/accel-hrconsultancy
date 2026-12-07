@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -18,12 +18,16 @@ import Testimonials from './components/Testimonials'
 import Team from './components/Team'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import Preloader from './components/Preloader'
+import Cursor from './components/Cursor'
+import Band from './components/Band'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 ScrollTrigger.config({ ignoreMobileResize: true })
 
 export default function App() {
   const main = useRef(null)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => initSmoothScroll(), [])
 
@@ -42,6 +46,31 @@ export default function App() {
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
+  }, [])
+
+  // Pointer-aware surfaces: [data-spot] gets a moving spotlight, [data-tilt] leans in 3D.
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches) return
+    let tilted = null
+    const move = (e) => {
+      const spot = e.target.closest?.('[data-spot]')
+      if (spot) {
+        const r = spot.getBoundingClientRect()
+        spot.style.setProperty('--mx', `${e.clientX - r.left}px`)
+        spot.style.setProperty('--my', `${e.clientY - r.top}px`)
+      }
+      const tilt = e.target.closest?.('[data-tilt]')
+      if (tilted && tilted !== tilt) gsap.to(tilted, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'power3.out' })
+      tilted = tilt
+      if (tilt) {
+        const r = tilt.getBoundingClientRect()
+        const px = (e.clientX - r.left) / r.width - 0.5
+        const py = (e.clientY - r.top) / r.height - 0.5
+        gsap.to(tilt, { rotateY: px * 7, rotateX: -py * 7, transformPerspective: 1100, duration: 0.6, ease: 'power3.out' })
+      }
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => window.removeEventListener('pointermove', move)
   }, [])
 
   // Shared scroll-reveal vocabulary, driven by data-anim attributes.
@@ -74,6 +103,15 @@ export default function App() {
         tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.4, ease: 'expo.inOut' })
         if (img) tl.from(img, { scale: 1.35, duration: 1.8, ease: 'expo.out' }, 0.15)
       })
+      // Section after the hero rises over it like a card.
+      gsap.fromTo('.clients', { clipPath: 'inset(0% 5% 0% 5% round 48px 48px 0px 0px)' }, {
+        clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none',
+        scrollTrigger: { trigger: '.clients', start: 'top bottom', end: 'top 25%', scrub: true },
+      })
+      gsap.from('.footer-giant span', {
+        yPercent: 100, ease: 'power3.out', stagger: 0.06,
+        scrollTrigger: { trigger: '.footer-giant', start: 'top bottom', end: 'bottom bottom', scrub: 1 },
+      })
       gsap.utils.toArray('[data-parallax]').forEach((el) => {
         const amt = parseFloat(el.dataset.parallax) || 12
         gsap.fromTo(el, { yPercent: -amt }, {
@@ -91,17 +129,21 @@ export default function App() {
 
   return (
     <div ref={main}>
+      <Preloader onDone={() => setReady(true)} />
+      <Cursor />
       <a className="skip" href="#about">Skip to content</a>
       <Header />
       <main>
-        <Hero />
+        <Hero ready={ready} />
         <Clients />
         <Expertise />
+        <Band words={['People', 'Potential', 'Accelerated', 'Recruitment', 'HR Consulting', 'Headhunting']} />
         <About />
         <Stats />
         <Services />
         <Process />
         <WhyUs />
+        <Band dark reverse words={['Headhunting', 'Manpower', 'Psychometrics', 'HRMS', 'Onboarding', 'Restructuring']} />
         <Global />
         <Testimonials />
         <Team />

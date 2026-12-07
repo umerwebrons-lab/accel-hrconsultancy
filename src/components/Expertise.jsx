@@ -19,7 +19,7 @@ export default function Expertise() {
 
         <div className="exp-grid">
           {expertise.map((e) => (
-            <a className="exp-card" href="#contact" key={e.title}>
+            <a className="exp-card" href="#contact" key={e.title} data-tilt data-spot data-cursor="Explore">
               <div className="exp-media" data-anim="clip">
                 <img src={e.img} alt={e.alt} loading="lazy" data-parallax="6" />
               </div>

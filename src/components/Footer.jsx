@@ -70,7 +70,7 @@ export default function Footer() {
           <button className="to-top" onClick={() => scrollToTarget(0)} aria-label="Back to top">Back to top <ArrowUp size={14} /></button>
         </div>
       </div>
-      <div className="footer-giant" aria-hidden="true">ACCEL</div>
+      <div className="footer-giant" aria-hidden="true">{'ACCEL'.split('').map((c, i) => <span key={i}>{c}</span>)}</div>
     </footer>
   )
 }

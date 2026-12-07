@@ -27,7 +27,7 @@ export default function WhyUs() {
           </p>
           <ul className="why-list" data-anim="stagger">
             {reasons.map((r) => (
-              <li key={r.title}>
+              <li key={r.title} data-spot>
                 <span className="why-check"><Check size={16} strokeWidth={2.4} /></span>
                 <div><b>{r.title}</b><small>{r.note}</small></div>
               </li>

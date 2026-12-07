@@ -33,7 +33,7 @@ export default function Global() {
 
         <div className="offices" data-anim="stagger">
           {offices.map((o) => (
-            <article className="office" key={o.title}>
+            <article className="office" key={o.title} data-spot>
               <header>
                 <img src={o.flag} alt="" width="34" height="34" loading="lazy" />
                 <div><small>{o.city}</small><h3>{o.title}</h3></div>

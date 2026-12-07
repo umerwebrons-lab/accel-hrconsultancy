@@ -62,7 +62,7 @@ export default function Services() {
             {services.map((s, i) => {
               const Icon = ICONS[s.icon] || Circle
               return (
-                <li className="svc-card" key={s.title}>
+                <li className="svc-card" key={s.title} data-spot>
                   <div className="svc-top">
                     <span className="svc-icon"><Icon size={26} strokeWidth={1.6} /></span>
                     <span className="svc-no">{String(i + 1).padStart(2, '0')}</span>

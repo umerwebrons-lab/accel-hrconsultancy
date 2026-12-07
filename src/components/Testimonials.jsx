@@ -54,7 +54,7 @@ export default function Testimonials() {
         </div>
 
         <div
-          className="tm-card" data-anim="fade"
+          className="tm-card" data-anim="fade" data-spot
           onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}
           onFocus={() => setHold(true)} onBlur={() => setHold(false)}
         >

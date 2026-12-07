@@ -45,7 +45,7 @@ export default function Team() {
 
         <div className="leaders" data-anim="stagger">
           {leadership.map((m, i) => (
-            <figure className="leader" key={m.name}>
+            <figure className="leader" key={m.name} data-tilt>
               <div className="leader-photo">
                 <img src={m.img} alt={`${m.name}, ${m.role} at Accel HR Consultants`} loading="lazy" />
               </div>
@@ -67,7 +67,7 @@ export default function Team() {
       </div>
 
       <div
-        className="team-rail" ref={rail} tabIndex={0} aria-label="Accel team members"
+        className="team-rail" ref={rail} tabIndex={0} data-cursor="Drag" aria-label="Accel team members"
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={onUp}
       >
         <ul data-anim="stagger">
