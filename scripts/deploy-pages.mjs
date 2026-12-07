@@ -23,6 +23,10 @@ try {
 }
 for (const f of readdirSync(dir)) if (f !== '.git') rmSync(join(dir, f), { recursive: true, force: true })
 cpSync('dist', dir, { recursive: true })
+// The temp clone has no repo-local identity; reuse this repo's.
+for (const k of ['user.name', 'user.email']) {
+  try { run(`git config ${k} "${out(`git config ${k}`)}"`, dir) } catch { /* fall back to global */ }
+}
 run('git add -A', dir)
 try { run(`git commit --quiet -m "Deploy ${sha}"`, dir) } catch { console.log('Nothing new to deploy.') }
 run('git push --quiet origin gh-pages', dir)
