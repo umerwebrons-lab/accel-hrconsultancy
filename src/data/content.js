@@ -1,0 +1,182 @@
+// All copy is carried over from the current accel-hrconsulting.com homepage,
+// lightly edited for the new layout.
+
+export const asset = (p) => `${import.meta.env.BASE_URL}media/${p}`
+
+export const contact = {
+  email: 'hello@accelhrc.com',
+  phoneUAE: '+971 4 396 9600',
+  phoneUAEHref: 'tel:+97143969600',
+  phoneIN: '+91 20 2998 5016',
+  phoneINHref: 'tel:+912029985016',
+  socials: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/accel-hr-consulting' },
+    { label: 'Instagram', href: 'https://www.instagram.com/accel.hrc/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/people/Accel-Human-Resource-Consultants/100063714153858/' },
+    { label: 'X', href: 'https://x.com/accelhrc' },
+  ],
+}
+
+export const nav = [
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Process', href: '#process' },
+  { label: 'Team', href: '#team' },
+  { label: 'Clients', href: '#testimonials' },
+]
+
+export const clients = [
+  'Sony', 'LG', 'Pepsi', 'MG Motor', 'Honda', 'Nestlé', 'Otis', 'Kohler', 'Sharaf DG', 'VFS Global',
+  'Volvo', 'Julphar', 'Lagardère Travel Retail', 'Client', 'Toshiba', 'Dun & Bradstreet', 'Client',
+  'Shory', 'DAMAC', 'Khidmah', 'flydubai', 'GAC', 'Amlak', 'IHC', 'Al Ghurair Group', 'Sinyar',
+  'Client', 'Canadian Specialist Hospital', 'Imtiaz', 'Al Shamsi', 'Client',
+].map((name, i) => ({ name, src: asset(`clients/client-${i + 1}.png`) }))
+
+export const expertise = [
+  {
+    no: '01',
+    kicker: 'Build your foundation',
+    title: 'HR Consultancy',
+    text: 'Expert support in employee policies, compliance and HR strategy: the people-first systems that turn a growing workforce into a thriving business.',
+    img: asset('stock/hr-consulting.webp'),
+    alt: 'HR consultants in a strategy meeting around a boardroom table',
+  },
+  {
+    no: '02',
+    kicker: 'Find your people',
+    title: 'Recruitment Services',
+    text: 'Sourcing top-tier talent across sectors for permanent and project-based roles, from specialist hires to senior leadership.',
+    img: asset('stock/recruitment.webp'),
+    alt: 'Recruiter shaking hands with a candidate after an interview',
+  },
+]
+
+export const countries = [
+  'UAE', 'KSA', 'Qatar', 'Kuwait', 'Oman', 'Bahrain', 'USA', 'Spain', 'Mauritius',
+  'Egypt', 'Turkey', 'India', 'Singapore', 'Malaysia', 'Afghanistan', 'Iraq', 'Jordan',
+]
+
+export const pillars = [
+  { key: 'Vision', text: 'To become the most trusted recruitment and HR partner across the Middle East and beyond.' },
+  { key: 'Mission', text: 'To connect people and organizations with integrity, innovation, and excellence.' },
+  { key: 'Values', text: 'Client-first mindset, transparent communication, continuous improvement.' },
+]
+
+export const stats = [
+  { value: 3000, suffix: '+', label: 'Successful placements' },
+  { value: 15, suffix: '+', label: 'Years of experience' },
+  { value: 400, suffix: '+', label: 'Happy clients' },
+  { value: 98, suffix: '%', label: 'Success rate' },
+]
+
+export const services = [
+  { icon: 'Compass', title: 'Career Support Services', text: 'Personalized guidance to enhance career growth and job search success.', tag: 'Candidates' },
+  { icon: 'BookOpen', title: 'Employee Handbook', text: 'Comprehensive manuals outlining workplace policies and employee expectations.', tag: 'HR Consulting' },
+  { icon: 'ShieldCheck', title: 'Employees Reference Check', text: "Thorough verification of candidates' professional backgrounds and references.", tag: 'Screening' },
+  { icon: 'Crosshair', title: 'Headhunting Services', text: 'Targeted recruitment of top-tier talent for specialized roles.', tag: 'Executive Search' },
+  { icon: 'Cpu', title: 'HRMS Consulting Services', text: 'Expert solutions for optimizing Human Resource Management Systems.', tag: 'HR Technology' },
+  { icon: 'Globe', title: 'International Recruitments', text: 'Seamless hiring solutions for global talent acquisition.', tag: 'Global Talent' },
+  { icon: 'Users', title: 'Manpower Services', text: 'Efficient staffing solutions tailored to organizational needs.', tag: 'Staffing' },
+  { icon: 'Sparkles', title: 'Orientation Program', text: 'Structured onboarding to integrate new employees effectively.', tag: 'Onboarding' },
+  { icon: 'Network', title: 'Organization Restructuring', text: 'Strategic realignment of business structures for improved efficiency.', tag: 'Strategy' },
+  { icon: 'FileCheck', title: 'Policies & Procedures', text: 'Customized frameworks to ensure compliance and operational clarity.', tag: 'Compliance' },
+  { icon: 'Brain', title: 'Psychometric Assessments', text: "In-depth evaluations to match candidates' skills and personalities.", tag: 'Assessment' },
+  { icon: 'Briefcase', title: 'Recruitment Services', text: 'End-to-end hiring solutions for diverse industries.', tag: 'Recruitment' },
+]
+
+export const process = [
+  { no: '01', title: 'Understand & Analyze', text: 'We assess your hiring goals, timelines, and culture fit.' },
+  { no: '02', title: 'Source & Screen', text: 'Using smart tools and headhunting to find ideal candidates.' },
+  { no: '03', title: 'Interview & Assess', text: 'We conduct interviews and tests to ensure fit and skill.' },
+  { no: '04', title: 'Place & Follow-Up', text: 'We help onboard the candidate and stay in touch for smooth transitions.' },
+]
+
+export const reasons = [
+  { title: 'Cost effective', note: 'Save up to 75%' },
+  { title: 'Highest quality staff', note: 'Rigorously screened' },
+  { title: 'Premium client services', note: 'Personal, responsive service' },
+  { title: 'Transparent pricing', note: 'No hidden costs' },
+  { title: 'Legal employment', note: 'Fully compliant' },
+  { title: 'Custom solutions', note: 'Built around you' },
+]
+
+export const offices = [
+  {
+    flag: asset('brand/flag-ae.webp'),
+    city: 'Dubai',
+    title: 'UAE (Head Office)',
+    address: '108, First Floor, Al Nasr Plaza, Oud Metha, Dubai, UAE',
+    phone: '+971 4 396 9600',
+    phoneHref: 'tel:+97143969600',
+  },
+  {
+    flag: asset('brand/flag-in.png'),
+    city: 'Pune',
+    title: 'India Office',
+    address: 'Office No: 1505, A1 Tower, Boulevard Towers, Sadhu Vaswani Chowk, Camp, Pune, India',
+    phone: '+91 20 2998 5016',
+    phoneHref: 'tel:+912029985016',
+  },
+]
+
+export const testimonials = [
+  {
+    quote: 'Accel HR Consulting has been a success in meeting our expectations in all areas. Mr. Yash was very fast in providing the services and was always available for assistance. We would like to thank Accel HR Consulting for helping us find the right candidates. We would recommend Accel HR Consulting and their services.',
+    name: 'Mr. Wasim Mankad',
+    role: 'Finance Manager',
+    org: 'Lagardère Travel Retail Middle East',
+  },
+  {
+    quote: 'We are working with Accel HR Consultants for years, sourcing candidates around the globe with diversified skill sets. Ms. Anisha & team has a high level of integrity as a Recruiter and always going the extra mile to deliver the results, putting forward only those candidates who closely match our requirements. Having a partnership with Accel has significantly improved our time-to-hire on several key roles over the time. …',
+    name: 'Mr. Victo Augustine',
+    role: 'HR Manager',
+    org: 'Independent Tobacco, Dubai',
+  },
+  {
+    quote: 'They do an excellent job, are always punctual, and offer the most competitive rates. They have been very reasonably priced, and always do exactly what we ask of them. I’m happy to recommend the services of Accel HR Consulting.',
+    name: 'Mr. Bruno Cruz',
+    role: 'Group HR Manager',
+    org: 'Intercat Hospitality, Dubai',
+  },
+  {
+    quote: 'They are good at understanding the requirements and all details in that process. Professionalism and clear communication enable a smooth, ongoing partnership. Their ability to grasp and adapt to quickly changing requirements make them stand out.',
+    name: 'Ms. Shruti Varshney',
+    role: 'HR Manager',
+    org: 'Dun & Bradstreet',
+  },
+  {
+    quote: 'I had the pleasure of working with Sashi as my HR consultant, and I can’t recommend her highly enough. From our first interaction, she demonstrated exceptional professionalism and a genuine kindness that made the entire process comfortable and enjoyable. … I highly recommend Accel and Priya for anyone seeking a reliable and supportive recruitment experience.',
+    name: 'Ms. Samra',
+    role: 'Candidate',
+    org: 'Placed by Accel',
+  },
+]
+
+const t = (slug, name, role) => ({ name, role, img: asset(`team/${slug}.jpg`) })
+
+export const leadership = [
+  t('yash-sainani', 'Yash Sainani', 'Founder | CEO'),
+  t('kiran', 'Kiran', 'Managing Director (MD)'),
+  t('muskaan-jethmalani', 'Muskaan Jethmalani', 'Managing Partner'),
+]
+
+export const team = [
+  t('evita', 'Evita', 'Recruitment & Operations Manager'),
+  t('ankur', 'Ankur', 'Business Manager'),
+  t('nikita-botre', 'Nikita Botre', 'Country Head - India'),
+  t('rupesh-udamle', 'Rupesh Udamle', 'Principal Consultant'),
+  t('amandeep-kaur', 'Amandeep Kaur', 'Head of Consulting'),
+  t('kamal-bassi', 'Kamal Bassi', 'Corporate Legal Manager'),
+  t('isha-pandey', 'Isha Pandey', 'Client Success Manager'),
+  t('sana', 'Sana', 'Sr. Executive Recruiter'),
+  t('priya-verma', 'Priya Verma', 'Sr. Recruitment Consultant'),
+  t('bhavna-ajwani', 'Bhavna Ajwani', 'Sr. Consultant'),
+  t('surya-dileep', 'Surya Dileep', 'Sr. Talent Acquisition Consultant'),
+  t('aayushi-grover', 'Aayushi Grover', 'Sr. Recruitment Specialist'),
+  t('priyanka-roy', 'Priyanka Roy', 'Sr. Recruitment Consultant'),
+  t('ritika-varshney', 'Ritika Varshney', 'Sr. Recruitment Consultant'),
+  t('simran', 'Simran', 'Recruitment Consultant'),
+  t('hiral-mehta', 'Hiral Mehta', 'Recruitment Consultant'),
+  t('madhuri-vanga', 'Madhuri Vanga', 'Recruitment Consultant'),
+  t('nikita-dsouza', "Nikita D'souza", 'Associate Consultant'),
+]
