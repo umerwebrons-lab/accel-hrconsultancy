@@ -1,14 +1,16 @@
 import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { ArrowUpRight } from 'lucide-react'
 import { asset, pillars } from '../data/content'
+import { url } from '../lib/url'
 import Eyebrow from './Eyebrow'
 import Lines from './Lines'
 
 const STATEMENT =
   'Accel has been at the forefront of HR consultancy and recruitment services in Dubai since 2013. We connect talented professionals with leading companies across the UAE, building lasting partnerships that drive success for both employers and job seekers.'
 
-export default function About() {
+export default function About({ more }) {
   const ref = useRef(null)
   const [active, setActive] = useState(0)
 
@@ -40,6 +42,8 @@ export default function About() {
           <p className="statement">
             {STATEMENT.split(' ').map((w, i) => <span className="w" key={i}>{w} </span>)}
           </p>
+
+          {more && <p className="about-more"><a className="text-link" href={url('/about/')}>More about Accel <ArrowUpRight size={15} /></a></p>}
 
           <div className="pillars" data-anim="fade">
             <div className="pillar-tabs" role="tablist" aria-label="Vision, mission and values">

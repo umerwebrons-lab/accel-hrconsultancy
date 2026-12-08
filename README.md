@@ -1,6 +1,6 @@
 # Accel HR Consultants: website
 
-Redesign of [accel-hrconsulting.com](https://accel-hrconsulting.com/). Homepage phase. Inner pages follow once the client approves the direction.
+Redesign of [accel-hrconsulting.com](https://accel-hrconsulting.com/): homepage, inner pages and the full blog. URLs match the previous WordPress site so links and search rankings carry over.
 
 **Stack:** React 19 + Vite, GSAP (ScrollTrigger) for scroll-driven animation, Lenis smooth scrolling, self-hosted Manrope and DM Sans fonts. The output is fully static, so it runs on Hostinger shared hosting with no Node server.
 
@@ -17,26 +17,31 @@ npm run preview   # serve the production build locally
 
 ```
 src/
-  App.jsx               page composition and shared scroll-reveal system (data-anim attributes)
-  data/content.js       all copy, carried over from the current site
-  components/           one file per homepage section
-  hooks/smooth.js       Lenis + ScrollTrigger integration
-  styles/global.css     design tokens and all styles
+  routes.js             URL map (same paths as the old site)
+  App.jsx               shell and shared scroll-reveal system (data-anim attributes)
+  pages/                one template per page type
+  components/           sections and shared pieces
+  content/              imported page and blog content (JSON), SEO titles and descriptions
+  data/content.js       navigation, services, team, offices, testimonials
+  styles/               global.css (tokens, homepage), pages.css (inner pages)
+scripts/prerender.mjs   writes one HTML file per URL, sitemap.xml, robots.txt, 404.html
 public/
-  media/                logo, client logos, team photos, stock photography (Unsplash licence)
-  contact.php           form handler for Hostinger (PHP mail())
-  .htaccess             HTTPS, SPA fallback, caching, compression
+  media/                logo, client logos, team photos, stock and blog images
+  contact.php           form handler for Hostinger (enquiries, applications with CV, vacancies)
+  .htaccess             HTTPS, old-URL redirects, caching, compression
 ```
+
+To add a blog post: add `src/content/posts/<slug>.json`, an entry in `posts-index.json` and one in `seo.json`.
 
 ## Deploy
 
 ### GitHub Pages (review link)
-Run `npm run deploy:pages`. It builds the site and publishes `dist/` to the `gh-pages` branch.
+Run `npm run deploy:pages`. It builds for the `/accel-hrconsultancy/` sub-path, hides the preview from search engines and publishes `dist/` to the `gh-pages` branch.
 
 ### Hostinger shared hosting (production)
 1. Run `npm run build`.
 2. Upload the **contents** of `dist/` to `public_html/`, using the hPanel File Manager or FTP. Upload the contents, not the folder itself.
-3. The build uses relative paths, so it also works from a sub-folder.
+3. The default build targets the domain root. For a sub-folder, set `BASE_PATH` when building.
 4. Contact form: `contact.php` sends to `hello@accelhrc.com`. Set `FROM_ADDRESS` in `contact.php` to a mailbox on the hosted domain so mail isn't rejected. If PHP mail is unavailable, the form falls back to opening the visitor's email app.
 
 ## Assets

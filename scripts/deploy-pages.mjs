@@ -7,7 +7,8 @@ import { join } from 'node:path'
 const run = (cmd, cwd) => execSync(cmd, { stdio: 'inherit', cwd })
 const out = (cmd) => execSync(cmd).toString().trim()
 
-run('npm run build')
+// Preview build: served from the repository sub-path and hidden from search engines.
+execSync('npm run build', { stdio: 'inherit', env: { ...process.env, BASE_PATH: '/accel-hrconsultancy/', NOINDEX: '1' } })
 writeFileSync('dist/.nojekyll', '')
 
 const remote = out('git remote get-url origin')

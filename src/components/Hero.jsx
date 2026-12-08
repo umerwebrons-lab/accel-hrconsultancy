@@ -27,7 +27,9 @@ export default function Hero({ ready = true }) {
   const pausedRef = useRef(prefersReducedMotion())
   const mouse = useRef({ x: -9999, y: -9999 })
   const [chapter, setChapter] = useState(0)
-  const [paused, setPaused] = useState(() => prefersReducedMotion())
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => { if (prefersReducedMotion()) setPaused(true) }, [])
 
   // Talent network: drifting nodes that link up, and lean toward the visitor's cursor.
   useEffect(() => {

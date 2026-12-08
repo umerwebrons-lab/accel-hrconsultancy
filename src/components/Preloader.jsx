@@ -10,10 +10,11 @@ const WORD = 'ACCEL'
 export default function Preloader({ onDone }) {
   const ref = useRef(null)
   const num = useRef(null)
-  const [gone, setGone] = useState(() => prefersReducedMotion())
+  const [gone, setGone] = useState(false)
 
   useGSAP(() => {
-    if (gone) { onDone(); return }
+    if (prefersReducedMotion() || document.documentElement.classList.contains('no-intro')) { setGone(true); onDone(); return }
+    try { sessionStorage.setItem('accel-intro', '1') } catch { /* private mode */ }
     stopScroll(true)
     window.scrollTo(0, 0)
     const counter = { v: 0 }

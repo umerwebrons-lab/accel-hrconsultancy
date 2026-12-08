@@ -1,5 +1,6 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
-import { asset, contact, nav, services } from '../data/content'
+import { asset, contact, locations, nav, services } from '../data/content'
+import { url } from '../lib/url'
 import { scrollToTarget } from '../hooks/smooth'
 import Magnetic from './Magnetic'
 
@@ -21,7 +22,7 @@ export default function Footer() {
             <span className="ln"><span className="ln-i">Ready to meet your</span></span>
             <span className="ln"><span className="ln-i accent">next great hire?</span></span>
           </h2>
-          <Magnetic><a className="footer-orb" href="#contact" aria-label="Start a conversation"><ArrowUpRight size={34} /><span>Start a conversation</span></a></Magnetic>
+          <Magnetic><a className="footer-orb" href={url('/contact-us/')} aria-label="Start a conversation"><ArrowUpRight size={34} /><span>Start a conversation</span></a></Magnetic>
         </div>
 
         <div className="footer-grid">
@@ -42,15 +43,17 @@ export default function Footer() {
           <div>
             <h4>Company</h4>
             <ul>
-              <li><a href="#">Home</a></li>
-              {nav.map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}
-              <li><a href="#contact">Contact</a></li>
+              <li><a href={url('/')}>Home</a></li>
+              {nav.filter((n) => n.menu !== 'locations').map((n) => <li key={n.href}><a href={url(n.href)}>{n.label}</a></li>)}
+              <li><a href={url('/contact-us/')}>Contact</a></li>
             </ul>
           </div>
           <div>
             <h4>Services</h4>
             <ul className="footer-services">
-              {services.map((s) => <li key={s.title}><a href="#services">{s.title}</a></li>)}
+              {services.map((s) => <li key={s.title}><a href={url(s.href)}>{s.title}</a></li>)}
+              <li><a href={url('/services/outsourcing/')}>HR Outsourcing</a></li>
+              <li><a href={url('/services/resume/')}>Resume Services</a></li>
             </ul>
           </div>
           <div>
@@ -59,14 +62,14 @@ export default function Footer() {
               <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
               <li><a href={contact.phoneUAEHref}>UAE: {contact.phoneUAE}</a></li>
               <li><a href={contact.phoneINHref}>India: {contact.phoneIN}</a></li>
-              <li className="muted">Dubai, UAE &nbsp;·&nbsp; Pune, India</li>
+              <li className="muted">Recruitment agency in</li>
+              <li className="footer-locations">{locations.map((l) => <a key={l.href} href={url(l.href)}>{l.title}</a>)}</li>
             </ul>
           </div>
         </div>
 
         <div className="footer-base">
           <span>© {YEAR} Accel HR Consultants. All rights reserved.</span>
-          <span className="footer-legal"><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></span>
           <button className="to-top" onClick={() => scrollToTarget(0)} aria-label="Back to top">Back to top <ArrowUp size={14} /></button>
         </div>
       </div>

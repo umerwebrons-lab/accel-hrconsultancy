@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { expertise } from '../data/content'
 import Eyebrow from './Eyebrow'
 import Lines from './Lines'
+import { url } from '../lib/url'
 
 export default function Expertise() {
   return (
@@ -19,7 +20,7 @@ export default function Expertise() {
 
         <div className="exp-grid">
           {expertise.map((e) => (
-            <a className="exp-card" href="#contact" key={e.title} data-tilt data-spot data-cursor="Explore">
+            <a className="exp-card" href={url(e.href)} key={e.title} data-tilt data-spot data-cursor="Explore">
               <div className="exp-media" data-anim="clip">
                 <img src={e.img} alt={e.alt} loading="lazy" data-parallax="6" />
               </div>
@@ -28,7 +29,7 @@ export default function Expertise() {
                 <small>{e.no} / {e.kicker.toUpperCase()}</small>
                 <h3>{e.title}</h3>
                 <p>{e.text}</p>
-                <span className="exp-cta">Discuss your needs <i><ArrowUpRight size={18} /></i></span>
+                <span className="exp-cta">Explore the service <i><ArrowUpRight size={18} /></i></span>
               </div>
             </a>
           ))}

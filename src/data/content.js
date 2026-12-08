@@ -18,11 +18,27 @@ export const contact = {
 }
 
 export const nav = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
-  { label: 'Team', href: '#team' },
-  { label: 'Clients', href: '#testimonials' },
+  { label: 'About', href: '/about/' },
+  { label: 'Services', href: '/services/', menu: 'services' },
+  { label: 'Locations', href: '/recruitment-agency-dubai/', menu: 'locations' },
+  { label: 'Careers', href: '/current-openings/', menu: 'careers' },
+  { label: 'Clients', href: '/our-clients/' },
+  { label: 'Insights', href: '/blog/' },
+]
+
+export const locations = [
+  { title: 'Dubai', note: 'UAE head office', href: '/recruitment-agency-dubai/' },
+  { title: 'Abu Dhabi', note: 'United Arab Emirates', href: '/recruitment-agency-abu-dhabi/' },
+  { title: 'Riyadh', note: 'Saudi Arabia', href: '/recruitment-agency-riyadh/' },
+  { title: 'Dammam', note: 'Saudi Arabia', href: '/recruitment-agency-dammam/' },
+  { title: 'India', note: 'Pune office', href: '/recruitment-agency-india/' },
+]
+
+export const careers = [
+  { title: 'Current openings', note: 'Browse roles', href: '/current-openings/' },
+  { title: 'Apply for jobs', note: 'Send us your CV', href: '/apply-for-jobs/' },
+  { title: 'Post a job', note: 'For employers', href: '/post-a-job/' },
+  { title: 'Resume services', note: 'ATS-ready CVs', href: '/services/resume/' },
 ]
 
 export const clients = [
@@ -35,6 +51,7 @@ export const clients = [
 export const expertise = [
   {
     no: '01',
+    href: '/services/hrms-consulting/',
     kicker: 'Build your foundation',
     title: 'HR Consultancy',
     text: 'Expert support in employee policies, compliance and HR strategy: the people-first systems that turn a growing workforce into a thriving business.',
@@ -43,6 +60,7 @@ export const expertise = [
   },
   {
     no: '02',
+    href: '/services/recruitment/',
     kicker: 'Find your people',
     title: 'Recruitment Services',
     text: 'Sourcing top-tier talent across sectors for permanent and project-based roles, from specialist hires to senior leadership.',
@@ -70,18 +88,18 @@ export const stats = [
 ]
 
 export const services = [
-  { icon: 'Compass', title: 'Career Support Services', text: 'Personalized guidance to enhance career growth and job search success.', tag: 'Candidates' },
-  { icon: 'BookOpen', title: 'Employee Handbook', text: 'Comprehensive manuals outlining workplace policies and employee expectations.', tag: 'HR Consulting' },
-  { icon: 'ShieldCheck', title: 'Employees Reference Check', text: "Thorough verification of candidates' professional backgrounds and references.", tag: 'Screening' },
-  { icon: 'Crosshair', title: 'Headhunting Services', text: 'Targeted recruitment of top-tier talent for specialized roles.', tag: 'Executive Search' },
-  { icon: 'Cpu', title: 'HRMS Consulting Services', text: 'Expert solutions for optimizing Human Resource Management Systems.', tag: 'HR Technology' },
-  { icon: 'Globe', title: 'International Recruitments', text: 'Seamless hiring solutions for global talent acquisition.', tag: 'Global Talent' },
-  { icon: 'Users', title: 'Manpower Services', text: 'Efficient staffing solutions tailored to organizational needs.', tag: 'Staffing' },
-  { icon: 'Sparkles', title: 'Orientation Program', text: 'Structured onboarding to integrate new employees effectively.', tag: 'Onboarding' },
-  { icon: 'Network', title: 'Organization Restructuring', text: 'Strategic realignment of business structures for improved efficiency.', tag: 'Strategy' },
-  { icon: 'FileCheck', title: 'Policies & Procedures', text: 'Customized frameworks to ensure compliance and operational clarity.', tag: 'Compliance' },
-  { icon: 'Brain', title: 'Psychometric Assessments', text: "In-depth evaluations to match candidates' skills and personalities.", tag: 'Assessment' },
-  { icon: 'Briefcase', title: 'Recruitment Services', text: 'End-to-end hiring solutions for diverse industries.', tag: 'Recruitment' },
+  { icon: 'Compass', title: 'Career Support Services', href: '/services/career-support/', text: 'Personalized guidance to enhance career growth and job search success.', tag: 'Candidates' },
+  { icon: 'BookOpen', title: 'Employee Handbook', href: '/services/employee-handbook/', text: 'Comprehensive manuals outlining workplace policies and employee expectations.', tag: 'HR Consulting' },
+  { icon: 'ShieldCheck', title: 'Employees Reference Check', href: '/services/employee-reference-check/', text: "Thorough verification of candidates' professional backgrounds and references.", tag: 'Screening' },
+  { icon: 'Crosshair', title: 'Headhunting Services', href: '/services/headhunting/', text: 'Targeted recruitment of top-tier talent for specialized roles.', tag: 'Executive Search' },
+  { icon: 'Cpu', title: 'HRMS Consulting Services', href: '/services/hrms-consulting/', text: 'Expert solutions for optimizing Human Resource Management Systems.', tag: 'HR Technology' },
+  { icon: 'Globe', title: 'International Recruitments', href: '/services/international-recruitment/', text: 'Seamless hiring solutions for global talent acquisition.', tag: 'Global Talent' },
+  { icon: 'Users', title: 'Manpower Services', href: '/services/manpower/', text: 'Efficient staffing solutions tailored to organizational needs.', tag: 'Staffing' },
+  { icon: 'Sparkles', title: 'Orientation Program', href: '/services/orientation-program/', text: 'Structured onboarding to integrate new employees effectively.', tag: 'Onboarding' },
+  { icon: 'Network', title: 'Organization Restructuring', href: '/services/organization-restructuring/', text: 'Strategic realignment of business structures for improved efficiency.', tag: 'Strategy' },
+  { icon: 'FileCheck', title: 'Policies & Procedures', href: '/services/policies-procedures/', text: 'Customized frameworks to ensure compliance and operational clarity.', tag: 'Compliance' },
+  { icon: 'Brain', title: 'Psychometric Assessments', href: '/services/psychometric-assessments/', text: "In-depth evaluations to match candidates' skills and personalities.", tag: 'Assessment' },
+  { icon: 'Briefcase', title: 'Recruitment Services', href: '/services/recruitment/', text: 'End-to-end hiring solutions for diverse industries.', tag: 'Recruitment' },
 ]
 
 export const process = [

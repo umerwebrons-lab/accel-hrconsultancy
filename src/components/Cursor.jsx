@@ -18,13 +18,13 @@ export default function Cursor() {
     const r = ring.current
     const move = (e) => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY) }
     const over = (e) => {
-      const t = e.target.closest?.('[data-cursor], a, button, input, textarea, label')
+      const t = e.target.closest?.('[data-cursor], a, button, input, textarea, label, summary')
       const text = t?.dataset?.cursor || ''
       r.classList.toggle('is-link', !!t && !text)
       r.classList.toggle('is-label', !!text)
       r.classList.toggle('is-field', !!t && /INPUT|TEXTAREA|LABEL/.test(t.tagName))
       label.current.textContent = text
-      const dark = e.target.closest?.('.hero, .stats, .why, .global, .contact, .footer, .menu, .band--dark')
+      const dark = e.target.closest?.('.hero, .stats, .why, .global, .contact, .footer, .menu, .band--dark, .page-hero, .sec--ink, .side-cta, .header')
       document.documentElement.classList.toggle('cursor-on-dark', !!dark)
     }
     const down = () => r.classList.add('is-down')

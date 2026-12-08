@@ -5,29 +5,17 @@ import { useGSAP } from '@gsap/react'
 
 import { initSmoothScroll, scrollToTarget } from './hooks/smooth'
 import Header from './components/Header'
-import Hero from './components/Hero'
-import Clients from './components/Clients'
-import Expertise from './components/Expertise'
-import About from './components/About'
-import Stats from './components/Stats'
-import Services from './components/Services'
-import Process from './components/Process'
-import WhyUs from './components/WhyUs'
-import Global from './components/Global'
-import Testimonials from './components/Testimonials'
-import Team from './components/Team'
-import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Preloader from './components/Preloader'
 import Cursor from './components/Cursor'
-import Band from './components/Band'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 ScrollTrigger.config({ ignoreMobileResize: true })
 
-export default function App() {
+export default function App({ path, Page, data }) {
   const main = useRef(null)
-  const [ready, setReady] = useState(false)
+  const home = path === '/'
+  const [ready, setReady] = useState(!home)
 
   useEffect(() => initSmoothScroll(), [])
 
@@ -38,7 +26,7 @@ export default function App() {
       if (!a) return
       const id = a.getAttribute('href')
       if (id === '#') { e.preventDefault(); scrollToTarget(0); return }
-      const el = document.querySelector(id)
+      const el = document.getElementById(id.slice(1))
       if (!el) return
       e.preventDefault()
       scrollToTarget(el)
@@ -95,6 +83,7 @@ export default function App() {
         gsap.from(group.children, {
           y: 50, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.08,
           scrollTrigger: { trigger: group, start: 'top 86%' },
+          clearProps: 'transform',
         })
       })
       gsap.utils.toArray('[data-anim="clip"]').forEach((el) => {
@@ -103,11 +92,13 @@ export default function App() {
         tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.4, ease: 'expo.inOut' })
         if (img) tl.from(img, { scale: 1.35, duration: 1.8, ease: 'expo.out' }, 0.15)
       })
-      // Section after the hero rises over it like a card.
-      gsap.fromTo('.clients', { clipPath: 'inset(0% 5% 0% 5% round 48px 48px 0px 0px)' }, {
-        clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none',
-        scrollTrigger: { trigger: '.clients', start: 'top bottom', end: 'top 25%', scrub: true },
-      })
+      // Section after the home hero rises over it like a card.
+      if (home) {
+        gsap.fromTo('.clients', { clipPath: 'inset(0% 5% 0% 5% round 48px 48px 0px 0px)' }, {
+          clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none',
+          scrollTrigger: { trigger: '.clients', start: 'top bottom', end: 'top 25%', scrub: true },
+        })
+      }
       gsap.from('.footer-giant span', {
         yPercent: 100, ease: 'power3.out', stagger: 0.06,
         scrollTrigger: { trigger: '.footer-giant', start: 'top bottom', end: 'bottom bottom', scrub: 1 },
@@ -129,25 +120,12 @@ export default function App() {
 
   return (
     <div ref={main}>
-      <Preloader onDone={() => setReady(true)} />
+      {home && <Preloader onDone={() => setReady(true)} />}
       <Cursor />
-      <a className="skip" href="#about">Skip to content</a>
-      <Header />
-      <main>
-        <Hero ready={ready} />
-        <Clients />
-        <Expertise />
-        <Band words={['People', 'Potential', 'Accelerated', 'Recruitment', 'HR Consulting', 'Headhunting']} />
-        <About />
-        <Stats />
-        <Services />
-        <Process />
-        <WhyUs />
-        <Band dark reverse words={['Headhunting', 'Manpower', 'Psychometrics', 'HRMS', 'Onboarding', 'Restructuring']} />
-        <Global />
-        <Testimonials />
-        <Team />
-        <Contact />
+      <a className="skip" href="#main">Skip to content</a>
+      <Header path={path} />
+      <main id="main">
+        <Page data={data} ready={ready} path={path} />
       </main>
       <Footer />
     </div>

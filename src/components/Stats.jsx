@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { stats } from '../data/content'
 
-export default function Stats() {
+export default function Stats({ items = stats }) {
   const ref = useRef(null)
 
   useGSAP(() => {
@@ -30,7 +30,7 @@ export default function Stats() {
     <section className="stats" ref={ref} aria-label="Accel in numbers">
       <div className="grain" />
       <div className="wrap stats-grid" data-anim="stagger">
-        {stats.map((s) => (
+        {items.map((s) => (
           <div className="stat" key={s.label}>
             <span className="stat-line" />
             <div className="stat-num"><b data-value={s.value}>0</b><i>{s.suffix}</i></div>

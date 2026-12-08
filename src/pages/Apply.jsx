@@ -1,0 +1,13 @@
+import PageHero from '../components/PageHero'
+import EnquiryForm from '../components/EnquiryForm'
+
+export default function Apply() {
+  return (
+    <>
+      <PageHero compact crumbs={[{ label: 'Careers', href: '/current-openings/' }, { label: 'Apply for jobs' }]} eyebrow="For candidates" title="Apply for jobs" accent="in the UAE & GCC." lede="With an ATS-friendly CV, from the leading resume writers in the region. We know how to build Applicant Tracking System CVs from the ground up, having helped over 27K+ people get jobs in the region, with leading companies." />
+      <section className="contact" id="apply">
+        <div className="wrap narrow"><EnquiryForm kind="apply" /></div>
+      </section>
+    </>
+  )
+}

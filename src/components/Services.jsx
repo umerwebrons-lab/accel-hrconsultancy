@@ -5,6 +5,7 @@ import { ArrowUpRight, BookOpen, Brain, Briefcase, Circle, Compass, Cpu, Crossha
 import { services } from '../data/content'
 import Eyebrow from './Eyebrow'
 import Lines from './Lines'
+import { url } from '../lib/url'
 
 const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, Globe, Network, ShieldCheck, Sparkles, Users }
 
@@ -14,7 +15,8 @@ export default function Services() {
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
-    mm.add('(min-width: 1000px) and (prefers-reduced-motion: no-preference)', () => {
+    // Must match the .services media query in global.css.
+    mm.add('(min-width: 1000px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
       const track = ref.current.querySelector('.svc-track')
       const distance = () => track.scrollWidth - track.parentElement.clientWidth
       const tl = gsap.timeline({
@@ -70,7 +72,7 @@ export default function Services() {
                   <span className="svc-tag">{s.tag}</span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
-                  <a className="svc-link" href="#contact">Enquire <ArrowUpRight size={16} /></a>
+                  <a className="svc-link" href={url(s.href)}>Learn more<span className="sr-only"> about {s.title}</span> <ArrowUpRight size={16} /></a>
                 </li>
               )
             })}

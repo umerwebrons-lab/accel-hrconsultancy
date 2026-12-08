@@ -1,0 +1,287 @@
+{
+ "title": "India",
+ "path": "/recruitment-agency-india/",
+ "hero": {
+  "eyebrow": "Now Operating from Pune, India",
+  "title": "India's Gateway to Global Recruitment",
+  "lede": "Accel HR Consultants brings 12 years of UAE expertise to India. Top talent for employers, dream careers in India and the Gulf for candidates.",
+  "stats": [
+   {
+    "value": "12+",
+    "label": "Years Experience"
+   },
+   {
+    "value": "3000+",
+    "label": "Placements"
+   },
+   {
+    "value": "400+",
+    "label": "Global Clients"
+   },
+   {
+    "value": "15+",
+    "label": "Countries"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "type": "checks",
+   "eyebrow": "Who We Are",
+   "title": "Accel HR Consultants Now in India",
+   "items": [
+    "Founded in Dubai, UAE in 2014 · 12+ years of proven track record",
+    "Active operations in UAE, KSA, and Oman",
+    "Premium access on Naukri.com, LinkedIn, and Bayt.com for pan-India sourcing",
+    "End-to-end HR solutions: not just recruitment, but HRMS, policies, and consulting",
+    "A team of 45+ experienced recruiters, headhunters, and HR consultants"
+   ]
+  },
+  {
+   "type": "cards",
+   "eyebrow": "Our Advantage",
+   "title": "What No Other Indian Agency Can Offer",
+   "items": [
+    {
+     "title": "Live International Placement Pipeline",
+     "text": "We don't just place candidates within India. Our Dubai HQ actively places Indian professionals in UAE, KSA, Qatar, Kuwait, Oman, Singapore, and Malaysia. No local Indian agency has this network."
+    },
+    {
+     "title": "Dual Market Access — India and Gulf Both",
+     "text": "Employers get access to India's full talent pool. Candidates get access to Gulf job opportunities. One firm, two markets, zero duplication of effort: a combination no local competitor can match."
+    },
+    {
+     "title": "End-to-End HR — Beyond Recruitment",
+     "text": "Recruitment is just the start. We provide HRMS consulting, employee handbooks, reference checks, psychometric assessments, orientation programs, and full org restructuring, all from a single partner."
+    }
+   ]
+  },
+  {
+   "type": "tabs",
+   "eyebrow": "What We Do",
+   "title": "Our Services in India",
+   "tabs": [
+    {
+     "name": "For Employers",
+     "items": [
+      {
+       "title": "Recruitment Services",
+       "text": "Permanent and contract hiring across all functions and levels",
+       "href": "/services/recruitment/"
+      },
+      {
+       "title": "Executive Search",
+       "text": "CXO, Director, & senior management headhunting across India",
+       "href": "/services/headhunting/"
+      },
+      {
+       "title": "Manpower Services",
+       "text": "High-volume and bulk hiring solutions for large workforce needs",
+       "href": "/services/manpower/"
+      },
+      {
+       "title": "International Recruitment",
+       "text": "Sourcing Indian professionals for Gulf and global placements",
+       "href": "/services/international-recruitment/"
+      },
+      {
+       "title": "HRMS Consulting",
+       "text": "HR software selection, setup, and implementation support",
+       "href": "/services/hrms-consulting/"
+      },
+      {
+       "title": "Policies & Procedures",
+       "text": "Complete HR policy documentation tailored to your company",
+       "href": "/services/policies-procedures/"
+      },
+      {
+       "title": "Reference Checks",
+       "text": "Thorough background and employment verification for every hire",
+       "href": "/services/employee-reference-check/"
+      },
+      {
+       "title": "Psychometric Assessments",
+       "text": "Structured candidate evaluation beyond CVs and interviews",
+       "href": "/services/psychometric-assessments/"
+      }
+     ]
+    },
+    {
+     "name": "For Candidates",
+     "items": [
+      {
+       "title": "Job Search",
+       "text": "Access to live openings across India and the Gulf through one platform",
+       "href": "/services/career-support/"
+      },
+      {
+       "title": "Gulf Jobs for Indians",
+       "text": "UAE, KSA, Qatar, and Kuwait opportunities: apply directly from India",
+       "href": "/contact-us/"
+      },
+      {
+       "title": "Resume Services",
+       "text": "Professional CV writing and refining to stand out to top recruiters",
+       "href": "/services/resume/"
+      },
+      {
+       "title": "Career Support",
+       "text": "Interview preparation, career guidance, and job market coaching",
+       "href": "/services/career-support/"
+      },
+      {
+       "title": "Orientation Support",
+       "text": "Support and guidance even after you join your new role",
+       "href": "/services/orientation-program/"
+      },
+      {
+       "title": "Visa & Relocation Guidance",
+       "text": "Step-by-step support for Gulf visa processes and relocation",
+       "href": "/contact-us/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "chips",
+   "eyebrow": "Industries",
+   "title": "Industries We Cover in India",
+   "intro": "<p>Active recruitment across India’s fastest-growing sectors, from Pune to pan-India.</p>",
+   "items": [
+    "IT & Software",
+    "Manufacturing",
+    "Pharma & Life Sciences",
+    "BFSI",
+    "E-commerce & Logistics",
+    "Hospitality & Retail",
+    "Construction & Engineering",
+    "Media & Marketing",
+    "Travel & Tourism",
+    "Healthcare"
+   ]
+  },
+  {
+   "type": "gulf",
+   "eyebrow": "Exclusive opportunity",
+   "title": "Based in India? A Gulf Job Awaits You.",
+   "intro": "<p>Our Dubai headquarters actively places Indian professionals across UAE, Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain. You don’t need to be in the Gulf already; our Pune office manages the entire process, from application to visa to airport arrival.</p>",
+   "countries": [
+    "🇦🇪 UAE",
+    "🇸🇦 Saudi Arabia",
+    "🇶🇦 Qatar",
+    "🇰🇼 Kuwait",
+    "🇴🇲 Oman",
+    "🇧🇭 Bahrain",
+    "🇸🇬 Singapore",
+    "🇲🇾 Malaysia"
+   ],
+   "roles": [
+    {
+     "field": "IT",
+     "title": "Senior Software Engineer",
+     "org": "Leading Tech Company, Dubai",
+     "pay": "AED 18,000 – 24,000/mo"
+    },
+    {
+     "field": "Engineering",
+     "title": "Civil Site Engineer",
+     "org": "Major Construction Group, KSA",
+     "pay": "SAR 12,000 – 16,000/mo"
+    },
+    {
+     "field": "Finance",
+     "title": "Finance Manager",
+     "org": "Retail Group, Qatar",
+     "pay": "QAR 18,000 – 22,000/mo"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "eyebrow": "The Accel difference",
+   "title": "Speed, quality and reach",
+   "items": [
+    {
+     "title": "Speed — Fast Time-to-Hire",
+     "text": "We share only pre-vetted, screened profiles. No time wasted reviewing unsuitable candidates. Our AI-powered sourcing + expert team delivers faster than any local agency."
+    },
+    {
+     "title": "Quality — Verified Candidates",
+     "text": "Every shortlisted candidate is background-checked, reference-verified, and often psychometrically assessed before they reach your desk."
+    },
+    {
+     "title": "Reach — Pan-India Network",
+     "text": "We source from Mumbai, Delhi, Bangalore, Hyderabad, and Pune. And if the right candidate isn't in India, we tap our international network through Dubai."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "eyebrow": "Our process",
+   "title": "How We Work With You",
+   "intro": "<p>We follow a structured, transparent process that keeps both employers and candidates fully informed at every step: no surprises, no delays.</p>",
+   "items": [
+    {
+     "title": "Understanding Your Requirement",
+     "text": "We do a detailed intake: role profile, culture fit, compensation, timeline, and must-haves."
+    },
+    {
+     "title": "Targeted Candidate Sourcing",
+     "text": "Multi-channel search: Naukri, LinkedIn, referrals, our internal database, and walk-in drives."
+    },
+    {
+     "title": "Screening & Shortlisting",
+     "text": "Every candidate is interviewed, assessed, and reference-checked before being presented to you."
+    },
+    {
+     "title": "Interview Coordination & Offer",
+     "text": "We coordinate all interview rounds, give candidate feedback, and support the offer negotiation."
+    },
+    {
+     "title": "Onboarding & Post-Placement Support",
+     "text": "We stay in touch through the probation period to ensure a smooth transition for both sides."
+    }
+   ]
+  },
+  {
+   "type": "testimonials"
+  },
+  {
+   "type": "contact",
+   "title": "Talk to Our India Office",
+   "lede": "Whether you are an employer looking to hire or a candidate looking for your next opportunity, our Pune team is ready to help. Reach out and we will respond within one business day."
+  },
+  {
+   "type": "faq",
+   "eyebrow": "FAQS",
+   "title": "Frequently Asked Questions",
+   "items": [
+    {
+     "q": "What HR and recruitment services does Accel provide in India?",
+     "a": "<p>Accel provides end-to-end HR and recruitment solutions in India including permanent recruitment, executive search, headhunting, bulk manpower hiring, international recruitment for Gulf markets, HRMS consulting, employee reference checks, psychometric assessments, HR policies and procedures documentation, employee handbooks, and career support for candidates. We operate from our India office and serve clients across India.</p>"
+    },
+    {
+     "q": "Does Accel charge candidates for job placement?",
+     "a": "<p>For job placements, Accel does not charge candidates any fee — our placement fee is paid by the employer. Certain premium services such as professional resume writing, career coaching, and visa guidance may have associated fees. Contact our India office for details specific to your situation.</p>"
+    },
+    {
+     "q": "How can I apply for Gulf jobs through Accel India?",
+     "a": "You can apply for Gulf jobs directly through our Current Openings page and filter by Gulf / International. You can also contact our Pune office by phone, email, or WhatsApp and our team will assess your profile against current Gulf openings. Our Dubai HQ is actively hiring Indian professionals for roles in UAE, Saudi Arabia, Qatar, Kuwait, and Oman — and our India office handles the full process from screening to visa support.&nbsp;"
+    },
+    {
+     "q": "How long does the hiring process take with Accel?",
+     "a": "For standard roles, we typically share a shortlist of vetted candidates within 5 to 10 business days. Executive search and senior roles may take 2 to 4 weeks depending on the complexity of the requirement. For bulk or volume hiring, timelines are discussed upfront and customized based on scale. We prioritize quality over speed and only share candidates who closely match your requirements."
+    },
+    {
+     "q": "Does Accel operate only in Pune or across all of India?",
+     "a": "While our India office is based in Pune, we operate pan-India. We source candidates from Mumbai, Delhi, Bangalore, Hyderabad, Chennai, and all major Indian cities. We also serve employer clients across India regardless of their location. Our Pune office is our primary hub for India operations, supported by our Dubai headquarters and international network."
+    },
+    {
+     "q": "What industries does Accel specialize in for India?",
+     "a": "We recruit across IT and software, manufacturing and automotive, pharma and life sciences, banking and financial services, e-commerce and logistics, hospitality and retail, construction and engineering, media and marketing, travel and tourism, and healthcare. Our team has specialized recruiters for each sector with deep industry knowledge and existing candidate databases."
+    }
+   ]
+  }
+ ]
+}

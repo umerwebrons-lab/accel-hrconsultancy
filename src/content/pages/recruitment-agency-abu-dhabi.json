@@ -1,0 +1,235 @@
+{
+ "title": "Abu Dhabi",
+ "path": "/recruitment-agency-abu-dhabi/",
+ "hero": {
+  "eyebrow": "",
+  "title": "Abu Dhabi's Trusted HR Consulting & Recruitment Partner — Building the UAE's Future Workforce",
+  "lede": "Expert recruitment, HR consulting & Emiratisation solutions for Abu Dhabi businesses",
+  "stats": []
+ },
+ "sections": [
+  {
+   "type": "prose",
+   "eyebrow": "ACCEL HR CONSULTANCY's VISION",
+   "title": "Abu Dhabi — UAE's Capital of Opportunity",
+   "html": "<p>The UAE is pressing ahead with efforts to integrate Emirati citizens into the private sector. Over 152,000 Emiratis are now employed across more than 29,000 companies.<br>Abu Dhabi is consistently implementing initiatives and developing partnerships for Emiratisation, with a focus on skills development, attracting talent, and supporting the private sector.<br>Job seekers from Abu Dhabi exhibit the highest confidence that it is easier to find a job in the private sector (70% express this compared to 59% in Dubai).<br></p>"
+  },
+  {
+   "type": "cards",
+   "eyebrow": "Services We Offer",
+   "title": "Services We Offer In Abu Dhabi Region",
+   "intro": "",
+   "items": [
+    {
+     "title": "HR Consulting & Compliance",
+     "text": "UAE labor law, WPS compliance, MOHRE regulations",
+     "href": "/services/policies-procedures/"
+    },
+    {
+     "title": "Emiratisation Solutions",
+     "text": "Help meet quotas, avoid fines. Employers failing to meet quotas will face AED 9,000 per unfulfilled role in 2025, rising to AED 10,000 in 2026.",
+     "href": "/contact-us/"
+    },
+    {
+     "title": "Executive Search",
+     "text": "Leadership roles for government entities, semi-government, MNCs",
+     "href": "/services/headhunting/"
+    },
+    {
+     "title": "Manpower Outsourcing",
+     "text": "Staff on Accel's visa — zero hassle",
+     "href": "/services/manpower/"
+    },
+    {
+     "title": "Permanent & Contract Staffing",
+     "text": "Flexible workforce for all needs",
+     "href": "/services/manpower/"
+    },
+    {
+     "title": "Organizational Design",
+     "text": "For scaling companies all over Abu Dhabi",
+     "href": "/services/organization-restructuring/"
+    },
+    {
+     "title": "Psychometric Assessment",
+     "text": "Smart hiring decisions",
+     "href": "/services/psychometric-assessments/"
+    },
+    {
+     "title": "HRMS Consulting Service",
+     "text": "Digital transformation of human resources",
+     "href": "/services/hrms-consulting/"
+    },
+    {
+     "title": "PRO Services Support",
+     "text": "Visa processing, labor cards (value-add)",
+     "href": "/contact-us/"
+    }
+   ]
+  },
+  {
+   "type": "compliance",
+   "eyebrow": "Compliance",
+   "title": "Emiratisation Compliance Center",
+   "facts": [
+    "Companies with 50 or more employees must achieve a 7% Emiratisation rate by June 2025. The target will rise to 8% by the end of 2025.",
+    "Non-compliant companies are required to pay AED 6,000 monthly for every citizen not employed. These contributions increase by AED 1,000 annually until 2026.",
+    "Launched in late 2021, the Nafis programme allocated roughly $6.25 billion to support private companies in hiring 75,000 Emiratis by 2026."
+   ],
+   "tools": [
+    "Emiratisation Quota Calculator",
+    "How to access NAFIS benefits",
+    "Training & upskilling for Emirati hires",
+    "Emirati talent sourcing",
+    "Penalty avoidance guide"
+   ]
+  },
+  {
+   "type": "chips",
+   "eyebrow": "Industries",
+   "title": "Industries We Serve in Abu Dhabi",
+   "intro": "",
+   "items": [
+    "Oil & Gas",
+    "Government",
+    "Healthcare Industry",
+    "Technology & AI",
+    "Education",
+    "Banking & Finance",
+    "Construction & Real Estate",
+    "Renewable Energy",
+    "Tourism & Hospitality",
+    "Aviation"
+   ]
+  },
+  {
+   "type": "checks",
+   "eyebrow": "Why Accel",
+   "title": "Why Abu Dhabi Businesses Choose Accel HR",
+   "items": [
+    "Accel is modern, tech-enabled with HRMS & psychometric tools",
+    "Accel offers strategic HR consulting + recruitment + tech solutions",
+    "Accel has placed candidates across 15+ countries with GCC + global reach",
+    "Accel offers end-to-end Emiratisation solutions",
+    "Accel serves startups to enterprise — Aviation, Pharma, Banking, IT"
+   ]
+  },
+  {
+   "type": "cards",
+   "eyebrow": "Abu Dhabi advantage",
+   "title": "Why businesses are growing here",
+   "items": [
+    {
+     "title": "UAE Capital",
+     "text": "Government Contracts Hub"
+    },
+    {
+     "title": "ADNOC Group",
+     "text": "Energy Powerhouse"
+    },
+    {
+     "title": "Masdar City",
+     "text": "Sustainability Hub"
+    },
+    {
+     "title": "Free Zones",
+     "text": "ADGM, Masdar, KIZAD"
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "eyebrow": "Our process",
+   "title": "How we work",
+   "intro": "<p>Companies trust Accel because we deliver results with speed, accuracy, and professionalism. Our in-depth industry expertise and personalized service make us a go-to recruitment service in Dubai and the UAE.</p>",
+   "img": "/media/wp/abu-dhabi-corniche-skyline-night.webp",
+   "items": [
+    {
+     "title": "Free Consultation"
+    },
+    {
+     "title": "Needs Analysis"
+    },
+    {
+     "title": "Talent Sourcing"
+    },
+    {
+     "title": "Screening & Assessment"
+    },
+    {
+     "title": "Shortlisting"
+    },
+    {
+     "title": "Placement"
+    },
+    {
+     "title": "Post-hire Support"
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "items": [
+    {
+     "value": 2000,
+     "suffix": "+",
+     "label": "Candidates Placed"
+    },
+    {
+     "value": 12,
+     "suffix": "+",
+     "label": "Years Experience"
+    },
+    {
+     "value": 400,
+     "suffix": "+",
+     "label": "Satisfied Clients"
+    },
+    {
+     "value": 15,
+     "suffix": "+",
+     "label": "Countries Served"
+    }
+   ]
+  },
+  {
+   "type": "testimonials"
+  },
+  {
+   "type": "faq",
+   "eyebrow": "FAQS",
+   "title": "Frequently Asked Questions",
+   "items": [
+    {
+     "q": "What is the best recruitment agency in Abu Dhabi?",
+     "a": "<p>Accel HR is a trusted recruitment partner in Abu Dhabi, offering end-to-end staffing solutions across government, energy, and private sectors with deep UAE market expertise.</p>"
+    },
+    {
+     "q": "How can Accel HR help with Emiratisation in Abu Dhabi?",
+     "a": "<p>Accel HR sources, screens, and places qualified Emirati candidates, helping companies meet NAFIS and ADGM Emiratisation targets while managing compliance reporting.</p>"
+    },
+    {
+     "q": "What are the Emiratisation fines for non-compliance in 2025?",
+     "a": "<p>Companies failing to meet Emiratisation quotas face fines of AED 96,000 per unfilled Emirati position per year (AED 8,000/month per shortfall), enforced by MOHRE.</p>"
+    },
+    {
+     "q": "Which industries does Accel HR recruit for in Abu Dhabi?",
+     "a": "<p>Accel HR recruits for Oil &amp; Gas, Government &amp; Semi-Government, Construction, Healthcare, Finance, Hospitality, and Technology sectors in Abu Dhabi.</p>"
+    },
+    {
+     "q": "How to hire Emirati talent for my company in Abu Dhabi?",
+     "a": "<p>Accel HR connects you with pre-screened Emirati candidates through our UAE national talent pool, NAFIS portal integration, and university partnerships — streamlining your Emiratisation journey.</p>"
+    },
+    {
+     "q": "What is the NAFIS program and how can my business benefit?",
+     "a": "<p>NAFIS is the UAE federal program that subsidizes Emirati salaries, pension contributions, and training costs for private sector employers. Accel HR helps businesses register, qualify, and maximize NAFIS benefits to reduce hiring costs for Emirati talent.</p>"
+    }
+   ]
+  },
+  {
+   "type": "contact",
+   "title": "Ready to Build a Compliant, High-Performing Team in Abu Dhabi",
+   "lede": "Whether you need expert HR consultancy or recruitment services in Abu Dhabi or beyond, our team is ready to deliver results that exceed your expectations."
+  }
+ ]
+}

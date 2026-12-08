@@ -1,10 +1,9 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// Relative base so the same build works on GitHub Pages (sub-path)
-// and on Hostinger shared hosting (domain root or any folder).
+// BASE_PATH is "/" for the live domain and "/accel-hrconsultancy/" for GitHub Pages.
 export default defineConfig({
-  base: './',
+  base: process.env.BASE_PATH || '/',
   plugins: [react()],
   build: {
     assetsInlineLimit: 0,
