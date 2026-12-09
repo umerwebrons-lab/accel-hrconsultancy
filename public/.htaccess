@@ -10,10 +10,13 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Single-page app fallback (ready for client-side routes on inner pages)
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  # Addresses used by the previous WordPress site that have no page of their own now
+  RewriteRule ^job-dashboard/?$ /post-a-job/ [L,R=301]
+  RewriteRule ^blogs/?$ /blog/ [L,R=301]
+  RewriteRule ^(feed|comments/feed)/?$ /blog/ [L,R=301]
+  RewriteRule ^(category|tag|author)/ /blog/ [L,R=301]
+  RewriteRule ^(sitemap_index|wp-sitemap|post-sitemap|page-sitemap)\.xml$ /sitemap.xml [L,R=301]
+  # Every page is a real file, so unknown addresses return a true 404 (no app fallback).
 </IfModule>
 
 <IfModule mod_deflate.c>

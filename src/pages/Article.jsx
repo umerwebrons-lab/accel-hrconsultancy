@@ -6,6 +6,7 @@ import PostCard, { Cover, date } from '../components/PostCard'
 import Contact from '../components/Contact'
 import Toc from '../components/Toc'
 import { serviceLinks } from '../data/related'
+import { calculate } from '../lib/calc'
 
 export default function Article({ data }) {
   const bar = useRef(null)
@@ -46,7 +47,7 @@ export default function Article({ data }) {
               </div>
             </aside>
             <div className="reading-main">
-              <div className="prose" ref={body} dangerouslySetInnerHTML={{ __html: withBase(data.html) }} />
+              <div className="prose" ref={body} onInput={(e) => e.target.form?.dataset.calc && calculate(e.target.form)} onSubmit={(e) => e.preventDefault()} dangerouslySetInnerHTML={{ __html: withBase(data.html) }} />
               <nav className="article-links" aria-label="Related services">
                 <b>How Accel can help</b>
                 <ul className="tags">{serviceLinks(data.slug, data.topic).map(([href, label]) => <li key={href}><a href={url(href)}>{label}</a></li>)}</ul>

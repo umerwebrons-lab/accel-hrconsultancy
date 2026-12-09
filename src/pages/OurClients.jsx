@@ -1,4 +1,4 @@
-import { asset, clients } from '../data/content'
+import { clients } from '../data/content'
 import PageHero from '../components/PageHero'
 import Eyebrow from '../components/Eyebrow'
 import Testimonials from '../components/Testimonials'
@@ -13,7 +13,7 @@ export default function OurClients() {
         title="We know the secret"
         accent="of your success."
         lede="Accel HR Consulting is your full-service HR partner. We don't just help you fill vacant positions, we provide end-to-end HR solutions that have the potential to take your company to new heights."
-        image={asset('stock/partnership.webp')}
+        photo="clients"
       />
       <section className="sec sec--white">
         <div className="wrap split">

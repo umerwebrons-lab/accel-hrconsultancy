@@ -3,11 +3,31 @@ import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ArrowUpRight, BookOpen, Brain, Briefcase, Circle, Compass, Cpu, Crosshair, FileCheck, Globe, Network, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import { services } from '../data/content'
+import { ALT, photo } from '../data/photos'
 import Eyebrow from './Eyebrow'
 import Lines from './Lines'
 import { url } from '../lib/url'
 
 const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, Globe, Network, ShieldCheck, Sparkles, Users }
+
+export function ServiceCardBody({ s, no, Icon, heading: Heading }) {
+  const name = s.href.split('/')[2]
+  return (
+    <>
+      <div className="svc-photo">
+        <img src={photo(name, true)} alt={ALT[name]} loading="lazy" width="720" height="480" />
+        <span className="svc-no">{String(no).padStart(2, '0')}</span>
+      </div>
+      <div className="svc-body">
+        <span className="svc-icon"><Icon size={22} strokeWidth={1.6} /></span>
+        <span className="svc-tag">{s.tag}</span>
+        <Heading>{s.title}</Heading>
+        <p>{s.text}</p>
+        <a className="svc-link" href={url(s.href)}>Learn more<span className="sr-only"> about {s.title}</span> <ArrowUpRight size={16} /></a>
+      </div>
+    </>
+  )
+}
 
 export default function Services() {
   const ref = useRef(null)
@@ -65,14 +85,7 @@ export default function Services() {
               const Icon = ICONS[s.icon] || Circle
               return (
                 <li className="svc-card" key={s.title} data-spot>
-                  <div className="svc-top">
-                    <span className="svc-icon"><Icon size={26} strokeWidth={1.6} /></span>
-                    <span className="svc-no">{String(i + 1).padStart(2, '0')}</span>
-                  </div>
-                  <span className="svc-tag">{s.tag}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  <a className="svc-link" href={url(s.href)}>Learn more<span className="sr-only"> about {s.title}</span> <ArrowUpRight size={16} /></a>
+                  <ServiceCardBody s={s} no={i + 1} Icon={Icon} heading="h3" />
                 </li>
               )
             })}

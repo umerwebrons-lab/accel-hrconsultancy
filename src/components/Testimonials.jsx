@@ -30,7 +30,7 @@ export default function Testimonials() {
 
   useGSAP(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    gsap.fromTo('.tm-quote .w', { autoAlpha: 0, y: 14, filter: 'blur(6px)' }, {
+    gsap.fromTo('.tm-quote:not([hidden]) .w', { autoAlpha: 0, y: 14, filter: 'blur(6px)' }, {
       autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out', stagger: 0.012,
     })
     gsap.fromTo('.tm-person', { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.8, delay: 0.3, ease: 'power3.out' })
@@ -59,9 +59,13 @@ export default function Testimonials() {
           onFocus={() => setHold(true)} onBlur={() => setHold(false)}
         >
           <span className="tm-mark" aria-hidden="true">“</span>
-          <blockquote className="tm-quote" aria-live="polite">
-            {t.quote.split(' ').map((w, k) => <span className="w" key={`${i}-${k}`}>{w} </span>)}
-          </blockquote>
+          <div className="tm-quotes" aria-live="polite">
+            {testimonials.map((x, q) => (
+              <blockquote className="tm-quote" key={x.name} hidden={q !== i}>
+                {q === i ? x.quote.split(' ').map((w, k) => <span className="w" key={`${i}-${k}`}>{w} </span>) : <>{x.quote} <cite>{x.name}, {x.role}, {x.org}</cite></>}
+              </blockquote>
+            ))}
+          </div>
           <div className="tm-foot">
             <div className="tm-person">
               <span className="tm-avatar" aria-hidden="true">{t.name.replace(/^(Mr\.|Ms\.)\s*/, '').split(' ').map((x) => x[0]).join('').slice(0, 2)}</span>

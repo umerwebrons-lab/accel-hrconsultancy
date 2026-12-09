@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight, Check, MapPin, Minus } from 'lucide-react'
-import { asset, offices } from '../data/content'
+import { offices } from '../data/content'
 import { url, withBase } from '../lib/url'
 import PageHero from '../components/PageHero'
 import Eyebrow from '../components/Eyebrow'
@@ -12,11 +12,11 @@ import PostCard from '../components/PostCard'
 import Reading from '../components/Reading'
 
 const PAGES = {
-  '/services/outsourcing/': { name: 'HR Outsourcing', area: 'Dubai & UAE', photo: 'team-collab' },
-  '/recruitment-agency-abu-dhabi/': { name: 'Abu Dhabi', area: 'Abu Dhabi', photo: 'gcc-professional' },
-  '/recruitment-agency-riyadh/': { name: 'Riyadh', area: 'Riyadh', photo: 'partnership' },
-  '/recruitment-agency-dammam/': { name: 'Dammam', area: 'Dammam', photo: 'recruitment' },
-  '/recruitment-agency-india/': { name: 'India', area: 'India', photo: 'candidate' },
+  '/services/outsourcing/': { name: 'HR Outsourcing', area: 'Dubai & UAE', photo: 'outsourcing' },
+  '/recruitment-agency-abu-dhabi/': { name: 'Abu Dhabi', area: 'Abu Dhabi', photo: 'abu-dhabi' },
+  '/recruitment-agency-riyadh/': { name: 'Riyadh', area: 'Riyadh', photo: 'riyadh' },
+  '/recruitment-agency-dammam/': { name: 'Dammam', area: 'Dammam', photo: 'dammam' },
+  '/recruitment-agency-india/': { name: 'India', area: 'India', photo: 'india' },
 }
 
 const Head = ({ s, light }) => (
@@ -143,7 +143,7 @@ export default function Landing({ data, path }) {
         eyebrow={data.hero.eyebrow || `Accel in ${page.area}`}
         title={data.hero.title}
         lede={data.hero.lede}
-        image={asset(`stock/${page.photo}.webp`)}
+        photo={page.photo}
         actions={[{ label: 'Get free consultation', href: '#contact' }, { label: 'Our services', href: '/services/' }]}
       >
         {data.hero.stats.length > 0 && <ul className="hero-stats">{data.hero.stats.map((s) => <li key={s.label}><b>{s.value}</b>{s.label}</li>)}</ul>}

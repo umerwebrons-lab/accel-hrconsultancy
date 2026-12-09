@@ -222,8 +222,9 @@ export default function Hero({ ready = true }) {
         <div className="grain" />
 
         <div className="hero-content">
-          <div className="eyebrow eyebrow--light"><i className="dot" />Human connections. Extraordinary possibilities.</div>
-          <h1 className="lines" aria-label="People. Potential. Accelerated.">
+          <h1 className="lines">
+            <span className="eyebrow eyebrow--light"><i className="dot" />Recruitment agency &amp; HR consultancy in Dubai, UAE</span>{' '}
+            <span className="sr-only">People. Potential. Accelerated.</span>
             <span className="ln" aria-hidden="true"><span className="ln-i">{split('People.')}</span></span>
             <span className="ln" aria-hidden="true"><span className="ln-i">{split('Potential.')}</span></span>
             <span className="ln" aria-hidden="true"><span className="ln-i accent">Accelerated.</span></span>

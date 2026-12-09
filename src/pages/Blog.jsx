@@ -17,7 +17,7 @@ export default function Blog({ data }) {
 
   return (
     <>
-      <PageHero compact crumbs={[{ label: 'Insights' }]} eyebrow="The knowledge hub" title="Insights for employers" accent="and job seekers." lede="Stay up to date with industry insights and expert tips on our blog." />
+      <PageHero compact photo="blog" crumbs={[{ label: 'Insights' }]} eyebrow="The knowledge hub" title="Insights for employers" accent="and job seekers." lede="Stay up to date with industry insights and expert tips on our blog." />
       <section className="sec sec--mist">
         <div className="wrap">
           <div className="blog-tools">

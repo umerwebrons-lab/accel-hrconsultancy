@@ -1,16 +1,10 @@
 import { ArrowUpRight, Phone } from 'lucide-react'
-import { asset, contact, services } from '../data/content'
+import { contact, services } from '../data/content'
 import { url, withBase } from '../lib/url'
 import PageHero from '../components/PageHero'
 import Contact from '../components/Contact'
 import Toc from '../components/Toc'
 import Reading from '../components/Reading'
-
-const PHOTOS = {
-  'career-support': 'candidate', 'employee-handbook': 'agreement', 'employee-reference-check': 'interview', headhunting: 'partnership',
-  'hrms-consulting': 'team-collab', 'international-recruitment': 'dubai-skyline', manpower: 'gcc-professional', 'orientation-program': 'team-collab',
-  'organization-restructuring': 'advisory', 'policies-procedures': 'hr-consulting', 'psychometric-assessments': 'interview', recruitment: 'recruitment',
-}
 
 export default function Service({ data, path }) {
   const info = services.find((s) => s.href === path)
@@ -23,7 +17,7 @@ export default function Service({ data, path }) {
         eyebrow={info.tag}
         title={data.title}
         lede={info.text}
-        image={asset(`stock/${PHOTOS[path.split('/')[2]]}.webp`)}
+        photo={path.split('/')[2]}
         actions={[{ label: 'Request a consultation', href: '#contact' }]}
       />
 

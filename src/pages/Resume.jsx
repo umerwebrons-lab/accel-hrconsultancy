@@ -1,5 +1,4 @@
 import { ArrowUpRight, Check } from 'lucide-react'
-import { asset } from '../data/content'
 import { url } from '../lib/url'
 import PageHero from '../components/PageHero'
 import Eyebrow from '../components/Eyebrow'
@@ -20,7 +19,7 @@ export default function Resume() {
         title="Get a competitive edge"
         accent="with a resume that highlights your strengths."
         lede="Get our experts to write your resume using the right keywords to highlight your career goals and achievements in an effective structure and crisp formatting to make your resume stand out."
-        image={asset('stock/candidate.webp')}
+        photo="resume"
         actions={[{ label: 'Choose your category', href: '#plans' }]}
       />
       <section className="sec sec--mist" id="plans">

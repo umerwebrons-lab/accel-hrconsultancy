@@ -7,7 +7,7 @@ export const date = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB'
 // Posts without a featured image get a branded cover.
 export function Cover({ post, eager }) {
   return post.image
-    ? <img src={url(post.image.src)} width={post.image.w} height={post.image.h} alt="" loading={eager ? 'eager' : 'lazy'} />
+    ? <img src={url(post.image.src)} width={post.image.w} height={post.image.h} alt={post.title} loading={eager ? 'eager' : 'lazy'} />
     : <span className="cover-fallback" aria-hidden="true"><img src={asset('brand/accel-mark.png')} alt="" /><b>{post.topic}</b></span>
 }
 

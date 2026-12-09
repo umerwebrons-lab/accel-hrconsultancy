@@ -1,15 +1,17 @@
 import { ArrowUpRight } from 'lucide-react'
 import { url } from '../lib/url'
-import { asset } from '../data/content'
+import { ALT, photo as src } from '../data/photos'
 
 // Inner-page hero: breadcrumb, headline, optional lede, actions and photo.
-export default function PageHero({ crumbs = [], eyebrow, title, accent, lede, actions = [], image, children, compact }) {
+export default function PageHero({ crumbs = [], eyebrow, title, accent, lede, actions = [], photo, children, compact }) {
   return (
-    <section className={`page-hero ${image ? 'has-image' : ''} ${compact ? 'is-compact' : ''}`}>
-      <div className="hero-aurora" />
-      <div className="hero-grid" />
+    <section className={`page-hero ${photo ? 'has-image' : ''} ${compact ? 'is-compact' : ''}`}>
+      {photo && (
+        <div className="page-hero-bg">
+          <img src={src(photo)} srcSet={`${src(photo, true)} 720w, ${src(photo)} 1920w`} sizes="(max-width: 900px) 100vw, 66vw" alt={ALT[photo]} fetchPriority="high" />
+        </div>
+      )}
       <div className="grain" />
-      <img className="page-hero-mark" src={asset('brand/accel-mark.png')} alt="" aria-hidden="true" />
       <div className="wrap page-hero-grid">
         <div>
           <nav className="crumbs" aria-label="Breadcrumb">
@@ -30,7 +32,6 @@ export default function PageHero({ crumbs = [], eyebrow, title, accent, lede, ac
           )}
           {children}
         </div>
-        {image && <div className="page-hero-photo"><img src={image} alt="" fetchPriority="high" /></div>}
       </div>
     </section>
   )

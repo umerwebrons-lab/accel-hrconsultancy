@@ -59,7 +59,7 @@ export default function About({ more }) {
               <span className="pillar-ink" style={{ '--i': active }} aria-hidden="true" />
             </div>
             <div className="pillar-panel" role="tabpanel" id="pillar-panel" aria-labelledby={`pillar-tab-${active}`}>
-              <p key={active}>{pillars[active].text}</p>
+              {pillars.map((p, i) => <p key={p.key} hidden={active !== i}>{p.text}</p>)}
             </div>
           </div>
         </div>

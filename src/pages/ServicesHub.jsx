@@ -1,6 +1,5 @@
-import { ArrowUpRight, BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileText, Globe, Handshake, Network, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileText, Globe, Handshake, Network, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import { services } from '../data/content'
-import { url } from '../lib/url'
 import PageHero from '../components/PageHero'
 import Eyebrow from '../components/Eyebrow'
 import Stats from '../components/Stats'
@@ -8,6 +7,7 @@ import Process from '../components/Process'
 import Testimonials from '../components/Testimonials'
 import Clients from '../components/Clients'
 import Contact from '../components/Contact'
+import { ServiceCardBody } from '../components/Services'
 
 const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileText, Globe, Handshake, Network, ShieldCheck, Sparkles, Users }
 const ALL = [
@@ -20,24 +20,17 @@ const INDUSTRIES = ['IT Outsourcing', 'Financial Services', 'Engineering', 'Esta
 export default function ServicesHub() {
   return (
     <>
-      <PageHero crumbs={[{ label: 'Services' }]} eyebrow="Services we offer" title="Tailored HR solutions" accent="for every business need." lede="While recruitment is one of the driving forces at Accel, it is not the only one. We go beyond that and provide orientation, training and complete HRMS solutions to make each transition as smooth as possible." actions={[{ label: 'Request a consultation', href: '/contact-us/' }]} />
+      <PageHero photo="services" crumbs={[{ label: 'Services' }]} eyebrow="Services we offer" title="Tailored HR solutions" accent="for every business need." lede="While recruitment is one of the driving forces at Accel, it is not the only one. We go beyond that and provide orientation, training and complete HRMS solutions to make each transition as smooth as possible." actions={[{ label: 'Request a consultation', href: '/contact-us/' }]} />
       <section className="sec sec--mist">
         <div className="wrap">
-          <ul className="cards cards--3" data-anim="stagger">
+          <ul className="cards cards--3 cards--center" data-anim="stagger">
             {ALL.map((s, i) => {
               const Icon = ICONS[s.icon]
               return (
                 <li key={s.href}>
-                  <a className="svc-card" href={url(s.href)} data-spot>
-                    <div className="svc-top">
-                      <span className="svc-icon"><Icon size={26} strokeWidth={1.6} /></span>
-                      <span className="svc-no">{String(i + 1).padStart(2, '0')}</span>
-                    </div>
-                    <span className="svc-tag">{s.tag}</span>
-                    <h2>{s.title}</h2>
-                    <p>{s.text}</p>
-                    <span className="svc-link">Learn more <ArrowUpRight size={16} /></span>
-                  </a>
+                  <div className="svc-card" data-spot>
+                    <ServiceCardBody s={s} no={i + 1} Icon={Icon} heading="h2" />
+                  </div>
                 </li>
               )
             })}

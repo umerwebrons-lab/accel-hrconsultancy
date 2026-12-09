@@ -1,5 +1,4 @@
 import { ArrowUpRight, Briefcase } from 'lucide-react'
-import { asset } from '../data/content'
 import { url } from '../lib/url'
 import PageHero from '../components/PageHero'
 import Faq from '../components/Faq'
@@ -15,7 +14,7 @@ export default function Openings({ data }) {
         title="Current openings."
         accent="One million success stories."
         lede="You can search for jobs and apply through the Apply for Jobs page. Accel HR Consultants only reviews applications submitted through this website."
-        image={asset('stock/interview.webp')}
+        photo="openings"
         actions={[{ label: 'Apply as a candidate', href: '/apply-for-jobs/' }, { label: 'Post a job', href: '/post-a-job/' }]}
       />
       <section className="sec sec--mist">

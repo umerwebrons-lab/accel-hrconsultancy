@@ -1,5 +1,4 @@
 import { Check } from 'lucide-react'
-import { asset } from '../data/content'
 import { url } from '../lib/url'
 import PageHero from '../components/PageHero'
 import Eyebrow from '../components/Eyebrow'
@@ -26,7 +25,7 @@ export default function AboutPage() {
         eyebrow="Our company"
         title="Leading human resource consultants"
         accent="in India, UAE and the GCC."
-        image={asset('stock/team-collab.webp')}
+        photo="about"
         actions={[{ label: 'Talk to our team', href: '#contact' }, { label: 'Our services', href: '/services/' }]}
       />
       <section className="sec sec--white">

@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check } from 'lucide-react'
-import { asset, offices } from '../data/content'
+import { offices } from '../data/content'
 import { url } from '../lib/url'
 import PageHero from '../components/PageHero'
 import Eyebrow from '../components/Eyebrow'
@@ -37,7 +37,7 @@ export default function Dubai({ data }) {
         title="Leading recruitment agency"
         accent="in Dubai."
         lede="Hire top-tier talent with Accel HR Consulting, a trusted recruitment agency in Dubai helping companies find the right people, faster. From executive search to bulk hiring, we deliver skilled professionals that fit your goals, culture, and budget."
-        image={asset('stock/dubai-skyline.webp')}
+        photo="dubai"
         actions={[{ label: 'Book your consultation', href: '#contact' }, { label: 'Our services', href: '/services/' }]}
       />
       <Clients />
@@ -91,6 +91,12 @@ export default function Dubai({ data }) {
         </div>
       </section>
       <Reading posts={data.posts} />
+      <section className="sec sec--mist">
+        <div className="wrap quote-pair">
+          <figure><blockquote>Accel HR Consulting helped us fill critical positions in record time. Their understanding of Dubai’s market and candidate quality was exceptional.</blockquote><figcaption>Finance Manager, Lagardère Travel Retail Middle East</figcaption></figure>
+          <figure><blockquote>Professional, transparent, and fast. They truly act as a partner rather than a vendor.</blockquote><figcaption>HR Manager, Independent Tobacco, Dubai</figcaption></figure>
+        </div>
+      </section>
       <Testimonials />
       <Team />
       <Contact title="Book your consultation now" />
