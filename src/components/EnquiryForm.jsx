@@ -54,7 +54,8 @@ const FORMS = {
 
 // On Hostinger the form posts to contact.php (shipped in /public).
 // Where PHP isn't available (e.g. the GitHub Pages preview) it falls back to the visitor's email app.
-export default function EnquiryForm({ kind = 'contact' }) {
+export default function EnquiryForm({ kind = 'contact', headingLevel = 3 }) {
+  const Heading = `h${headingLevel}`
   const form = FORMS[kind]
   const ref = useRef(null)
   const [status, setStatus] = useState('idle')
@@ -92,14 +93,14 @@ export default function EnquiryForm({ kind = 'contact' }) {
       {status === 'sent' ? (
         <div className="form-done" role="status">
           <CheckCircle2 size={44} />
-          <h3>Thank you, we&apos;ve got it.</h3>
+          <Heading>Thank you, we&apos;ve got it.</Heading>
           <p>A consultant from Accel will get back to you shortly.</p>
           <button type="button" className="link-line" onClick={() => setStatus('idle')}>Send another message</button>
         </div>
       ) : (
         <>
           <div className="form-head">
-            <h3>{form.title}</h3>
+            <Heading>{form.title}</Heading>
             <p>{form.intro}</p>
           </div>
           <div className="form-grid">

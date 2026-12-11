@@ -32,8 +32,8 @@ export default function Blog({ data }) {
             </label>
           </div>
           <p className="sr-only" role="status">{list.length} articles</p>
-          {feature && <PostCard post={feature} feature />}
-          <div className="post-grid">{rest.map((p, i) => <PostCard key={p.slug} post={p} hidden={i >= count} />)}</div>
+          {feature && <PostCard post={feature} feature headingLevel={2} />}
+          <div className="post-grid">{rest.map((p, i) => <PostCard key={p.slug} post={p} hidden={i >= count} headingLevel={2} />)}</div>
           {!list.length && <p className="empty">No articles match that search.</p>}
           {rest.length > count && (
             <div className="center">

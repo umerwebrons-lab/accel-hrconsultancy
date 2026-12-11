@@ -11,14 +11,15 @@ export function Cover({ post, eager }) {
     : <span className="cover-fallback" aria-hidden="true"><img src={asset('brand/accel-mark.png')} alt="" /><b>{post.topic}</b></span>
 }
 
-export default function PostCard({ post, feature, hidden }) {
+export default function PostCard({ post, feature, hidden, headingLevel = 3 }) {
+  const Heading = `h${headingLevel}`
   return (
     <article className={`post-card ${feature ? 'is-feature' : ''}`} hidden={hidden}>
       <a href={url(`/${post.slug}/`)}>
         <div className="post-media"><Cover post={post} eager={feature} /></div>
         <div className="post-body">
           <p className="post-meta"><span>{post.topic}</span>{date(post.date)} · {post.read} min read</p>
-          <h3>{post.title}</h3>
+          <Heading>{post.title}</Heading>
           <p className="post-excerpt">{post.excerpt}</p>
           <span className="post-more">Read article <ArrowUpRight size={15} /></span>
         </div>

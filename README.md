@@ -2,7 +2,7 @@
 
 Redesign of [accel-hrconsulting.com](https://accel-hrconsulting.com/): homepage, inner pages and the full blog. URLs match the previous WordPress site so links and search rankings carry over.
 
-**Stack:** React 19 + Vite, GSAP (ScrollTrigger) for scroll-driven animation, Lenis smooth scrolling, self-hosted Manrope and DM Sans fonts. The output is fully static, so it runs on Hostinger shared hosting with no Node server.
+**Stack:** React 19 + Vite, GSAP (ScrollTrigger) for scroll-driven animation, Lenis smooth scrolling, self-hosted Plus Jakarta Sans and Inter fonts. The output is fully static, so it runs on Hostinger shared hosting with no Node server.
 
 ## Develop
 

@@ -194,14 +194,14 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
 .post-body { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 24px 26px 28px; }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
 .post-meta span { padding: 4px 10px; border-radius: 20px; background: #e6f2fa; color: var(--deep); font-weight: 600; font-size: 12px; }
-.post-card h3 { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -.018em; line-height: 1.35; }
+.post-card :is(h2, h3) { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -.018em; line-height: 1.35; }
 .post-excerpt { color: var(--muted); font-size: 14.5px; line-height: 1.7; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .post-more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--deep); }
 .post-card.is-feature { margin-bottom: 22px; }
 .post-card.is-feature > a { display: grid; grid-template-columns: 1.2fr 1fr; }
 .post-card.is-feature .post-media { aspect-ratio: auto; min-height: 340px; }
 .post-card.is-feature .post-body { justify-content: center; padding: clamp(28px, 4vw, 56px); }
-.post-card.is-feature h3 { font-size: clamp(24px, 2.6vw, 36px); }
+.post-card.is-feature :is(h2, h3) { font-size: clamp(24px, 2.6vw, 36px); }
 .post-card.is-feature .post-more { margin-top: 8px; }
 .empty { padding: 40px 0; text-align: center; color: var(--muted); }
 
@@ -320,3 +320,20 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
 @media (min-width: 901px) { .services-hub .cards, .cards.is-services { justify-content: center; } }
 @media (min-width: 1000px) { .cards.cards--center { display: flex; flex-wrap: wrap; justify-content: center; } .cards--center > li { width: calc((100% - 36px) / 3); } }
 @media (max-width: 900px) { .page-hero.has-image.is-compact { min-height: 0; padding: 236px 0 48px; } }
+
+/* Touch targets: links and controls get at least a 44px-tall tap area on touch screens, without changing how they look. */
+@media (pointer: coarse) {
+  .crumbs a, .crumbs span { display: inline-flex; align-items: center; min-height: 44px; }
+  .crumbs { gap: 0 6px; margin-bottom: 14px; }
+  .footer-grid ul { gap: 0; }
+  .footer-grid ul a, .footer-grid ul .muted { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-locations { display: flex; flex-wrap: wrap; column-gap: 6px; }
+  .footer-locations a { padding: 0 6px; }
+  .text-link, .svc-link, .post-more { min-height: 44px; }
+  .tm-bars button { position: relative; }
+  .tm-bars button::after { content: ''; position: absolute; inset: -13px -4px; }
+  .contact-list a, .office a { display: flex; align-items: center; min-height: 44px; margin-block: -10px; }
+  .chapter, .hero-scroll { position: relative; }
+  .chapter::after { content: ''; position: absolute; inset: -10px -10px; }
+  .hero-scroll::after { content: ''; position: absolute; inset: -14px 0; }
+}
