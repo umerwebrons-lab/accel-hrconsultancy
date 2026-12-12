@@ -8,6 +8,8 @@ import Eyebrow from './Eyebrow'
 import Lines from './Lines'
 import { url } from '../lib/url'
 
+// Fill and text colours per card: the text shade keeps small labels readable on a light tint.
+const ACCENTS = [['#0079c1', '#04508a'], ['#168bdf', '#0c5f9e'], ['#0b9aa8', '#06707b'], ['#4a62e8', '#2f43b8']]
 const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, Globe, Network, ShieldCheck, Sparkles, Users }
 
 export function ServiceCardBody({ s, no, Icon, heading: Heading }) {
@@ -53,7 +55,7 @@ export default function Services() {
       tl.to(track, { x: () => -distance(), ease: 'none' })
         .to('.svc-bar i', { scaleX: 1, ease: 'none' }, 0)
       // Cards tilt in as they travel across the viewport.
-      gsap.utils.toArray('.svc-card', ref.current).forEach((card) => {
+      gsap.utils.toArray('.svt', ref.current).forEach((card) => {
         gsap.fromTo(card, { rotateY: -14, z: -60, autoAlpha: 0.35 }, {
           rotateY: 0, z: 0, autoAlpha: 1, ease: 'power2.out',
           scrollTrigger: { trigger: card, containerAnimation: tl, start: 'left 100%', end: 'left 62%', scrub: true },
@@ -83,9 +85,20 @@ export default function Services() {
           <ul className="svc-track">
             {services.map((s, i) => {
               const Icon = ICONS[s.icon] || Circle
+              const [accent, ink] = ACCENTS[i % ACCENTS.length]
               return (
-                <li className="svc-card" key={s.title} data-spot>
-                  <ServiceCardBody s={s} no={i + 1} Icon={Icon} heading="h3" />
+                <li className="svt" key={s.title} style={{ '--accent': accent, '--ink-accent': ink }} data-spot>
+                  <div className="svt-top">
+                    <span className="svt-icon"><Icon size={26} strokeWidth={1.6} /></span>
+                    <span className="svt-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <span className="svt-tag">{s.tag}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <a className="svt-link" href={url(s.href)}>
+                    <span>Learn more<span className="sr-only"> about {s.title}</span></span>
+                    <i className="svt-arrow" aria-hidden="true"><ArrowUpRight size={17} /></i>
+                  </a>
                 </li>
               )
             })}
