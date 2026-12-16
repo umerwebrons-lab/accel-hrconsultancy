@@ -1037,3 +1037,5 @@ html.hero-wait .hero :is(.hero-content, .hero-art, .hero-card, .hero-coords, .he
 .xc:hover .xc-cta i { transform: rotate(45deg); background: #fff; }
 @media (max-width: 420px) { .xc-art { opacity: .55; top: 14px; right: 10px; scale: .85; } }
 @media (prefers-reduced-motion: reduce) { .xc::before, .xc-art > i, .xc-emblem { animation: none; } }
+
+.svt-tag { width: fit-content; justify-self: start; }
