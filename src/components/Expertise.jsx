@@ -1,8 +1,10 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Building2, UserSearch } from 'lucide-react'
 import { expertise } from '../data/content'
 import Eyebrow from './Eyebrow'
 import Lines from './Lines'
 import { url } from '../lib/url'
+
+const ICONS = { Building2, UserSearch }
 
 export default function Expertise() {
   return (
@@ -18,21 +20,26 @@ export default function Expertise() {
           </p>
         </div>
 
-        <div className="exp-grid">
-          {expertise.map((e) => (
-            <a className="exp-card" href={url(e.href)} key={e.title} data-tilt data-spot data-cursor="Explore">
-              <div className="exp-media" data-anim="clip">
-                <img src={e.img} alt={e.alt} loading="lazy" data-parallax="6" />
+        <div className="exp-grid" data-anim="stagger">
+          {expertise.map((e) => {
+            const Icon = ICONS[e.icon]
+            return (
+              <div className="xc-wrap" key={e.title}>
+                <a className="xc" href={url(e.href)} data-tilt data-spot data-cursor="Explore">
+                  <span className="xc-art" aria-hidden="true">
+                    <i /><i /><i />
+                    <span className="xc-emblem"><Icon size={34} strokeWidth={1.5} /></span>
+                  </span>
+                  <span className="xc-no" aria-hidden="true">{e.no}</span>
+                  <small className="xc-kicker">{e.kicker}</small>
+                  <h3>{e.title}</h3>
+                  <p>{e.text}</p>
+                  <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                  <span className="xc-cta">Explore the service <i><ArrowUpRight size={17} /></i></span>
+                </a>
               </div>
-              <div className="exp-shade" />
-              <div className="exp-body">
-                <small>{e.no} / {e.kicker.toUpperCase()}</small>
-                <h3>{e.title}</h3>
-                <p>{e.text}</p>
-                <span className="exp-cta">Explore the service <i><ArrowUpRight size={18} /></i></span>
-              </div>
-            </a>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

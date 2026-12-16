@@ -55,8 +55,8 @@ export const expertise = [
     kicker: 'Build your foundation',
     title: 'HR Consultancy',
     text: 'Expert support in employee policies, compliance and HR strategy: the people-first systems that turn a growing workforce into a thriving business.',
-    img: asset('stock/hr-consulting.webp'),
-    alt: 'HR consultants in a strategy meeting around a boardroom table',
+    icon: 'Building2',
+    points: ['Policies & procedures', 'Employee handbook', 'HRMS consulting'],
   },
   {
     no: '02',
@@ -64,8 +64,8 @@ export const expertise = [
     kicker: 'Find your people',
     title: 'Recruitment Services',
     text: 'Sourcing top-tier talent across sectors for permanent and project-based roles, from specialist hires to senior leadership.',
-    img: asset('stock/recruitment.webp'),
-    alt: 'Recruiter shaking hands with a candidate after an interview',
+    icon: 'UserSearch',
+    points: ['Headhunting', 'Manpower', 'International hiring'],
   },
 ]
 
