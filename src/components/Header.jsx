@@ -16,7 +16,8 @@ const MENUS = {
   careers,
 }
 const MENU_TITLES = { services: 'Services', locations: 'Locations', careers: 'Careers' }
-const ITEMS = [...nav, { label: 'Contact', href: '/contact-us/' }]
+// Location pages stay published and reachable by link, but are left out of the menu.
+const ITEMS = [...nav.filter((n) => n.menu !== 'locations'), { label: 'Contact', href: '/contact-us/' }]
 
 // The mark floats above a glass tile. Stacked copies behind it fake the depth, and the
 // whole thing leans toward the pointer. Without a pointer it drifts slowly.
