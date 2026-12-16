@@ -1002,3 +1002,7 @@ p, li, figcaption { text-wrap: pretty; }
   .logo3d { animation: none; }
   .logo3d-tile::after { animation: none; }
 }
+
+/* Hero: hidden until the intro animation owns it, so the pre-rendered markup never flashes. */
+html.hero-wait .hero :is(.hero-content, .hero-art, .hero-card, .hero-coords, .hero-foot) { opacity: 0; }
+.hero-ribbon { will-change: transform; }

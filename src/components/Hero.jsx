@@ -109,21 +109,34 @@ export default function Hero({ ready = true }) {
     return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('resize', resize) }
   }, [])
 
+  // Start once fonts are in (so the headline doesn't reflow mid-animation) and a clean frame is available.
+  const play = () => {
+    const fonts = Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 700))])
+    fonts.then(() => requestAnimationFrame(() => requestAnimationFrame(() => intro.current?.play())))
+  }
+
   useGSAP(() => {
+    // Runs before paint: lift the pre-hydration hold, then the tweens below set their own first frame.
+    document.documentElement.classList.remove('hero-wait')
     const q = gsap.utils.selector(root)
     const mm = gsap.matchMedia()
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       // Intro (plays when the preloader lifts).
-      intro.current = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
+      intro.current = gsap.timeline({
+        paused: true, defaults: { ease: 'expo.out' },
+        // A slow frame should pause the intro briefly instead of making it skip ahead.
+        onStart: () => gsap.ticker.lagSmoothing(500, 33),
+        onComplete: () => gsap.ticker.lagSmoothing(0),
+      })
         .from(q('.hero-content .eyebrow'), { autoAlpha: 0, y: 20, duration: 1 })
         .from(q('.hero h1 .ch'), { yPercent: 120, rotateX: -90, duration: 1.3, stagger: 0.028 }, 0.05)
         .fromTo(q('.hero h1 .accent'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'expo.inOut' }, 0.45)
         .from(q('.hero-desc, .hero-actions'), { autoAlpha: 0, y: 26, duration: 1.1, stagger: 0.1 }, 0.7)
-        .from(q('.hero-art'), { autoAlpha: 0, scale: 0.7, rotate: -12, duration: 2.2 }, 0.1)
-        .from(q('.hero-card'), { autoAlpha: 0, y: 40, scale: 0.9, duration: 1.2, stagger: 0.12 }, 0.9)
+        .from(q('.hero-universe'), { autoAlpha: 0, scale: 0.84, duration: 1.9 }, 0.1)
+        .from(q('.hero-card-in'), { autoAlpha: 0, scale: 0.88, duration: 1.2, stagger: 0.12 }, 0.9)
         .from(q('.hero-coords, .hero-foot, .hero-caption'), { autoAlpha: 0, duration: 1.2, stagger: 0.08 }, 1.1)
-      if (ready) intro.current.play()
+      if (ready) play()
 
       // Scroll journey through three chapters while the stage is pinned.
       const tl = gsap.timeline({
@@ -194,7 +207,7 @@ export default function Hero({ ready = true }) {
     })
   }, { scope: root })
 
-  useEffect(() => { if (ready) intro.current?.play() }, [ready])
+  useEffect(() => { if (ready) play() }, [ready])
 
   const jump = (i) => {
     const s = st.current

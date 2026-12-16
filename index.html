@@ -10,6 +10,7 @@
     <title>Accel HR Consultants</title>
     <!--/head-->
     <script>try { if (sessionStorage.getItem("accel-intro")) document.documentElement.classList.add("no-intro") } catch (e) {}</script>
+    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("hero-wait"); setTimeout(function () { document.documentElement.classList.remove("hero-wait") }, 8000) }</script>
     <noscript><style>.preloader{display:none}</style></noscript>
   </head>
   <body>
