@@ -25,6 +25,10 @@
   --sec: clamp(88px, 11vw, 160px);
   --radius: 18px;
   --ease: cubic-bezier(.22, 1, .36, 1);
+
+  /* Heading sizes. Every page title and section heading uses --h-size; the homepage hero is one step up. */
+  --h-size: clamp(28px, 2.1vw + 19px, 48px);
+  --h-hero: clamp(42px, min(3.2vw + 26px, 9.5vh), 68px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -61,9 +65,9 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 .lines { font-family: var(--display); font-weight: 500; letter-spacing: -0.032em; line-height: 1.06; }
 .ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .ln-i { display: inline-block; transform-origin: 0 100%; will-change: transform; }
-.h-lg { font-size: clamp(38px, 5.2vw, 78px); }
-.h-md { font-size: clamp(30px, 3.6vw, 52px); }
-.why .h-lg, .global .h-lg, .contact .h-lg { font-size: clamp(36px, 4.3vw, 64px); }
+.h-lg { font-size: var(--h-size); }
+.h-md { font-size: var(--h-size); }
+.why .h-lg, .global .h-lg, .contact .h-lg { font-size: var(--h-size); }
 .accent {
   background: linear-gradient(100deg, #92e4ff, #40a9ec 70%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--sky);
@@ -131,7 +135,7 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 .hero .grain { z-index: 9; }
 
 .hero-content { position: absolute; top: 96px; bottom: 96px; left: 7%; width: 56%; z-index: 5; display: flex; flex-direction: column; justify-content: center; }
-.hero h1 { font-size: clamp(48px, min(7.7vw, 12.4vh), 126px); letter-spacing: -.04em; line-height: 1.02; }
+.hero h1 { font-size: var(--h-hero); letter-spacing: -.04em; line-height: 1.02; }
 .hero-desc { color: var(--muted-d); font-size: 15px; line-height: 1.8; max-width: 400px; margin: clamp(16px, 3vh, 28px) 0 clamp(20px, 3.4vh, 30px); }
 .hero-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
 
@@ -161,7 +165,7 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 }
 .story-1 { pointer-events: none; }
 .story .eyebrow { color: #7dd2ff; justify-content: center; }
-.story h2 { font-size: clamp(46px, 6.4vw, 104px); letter-spacing: -.038em; line-height: 1.06; max-width: 1050px; }
+.story h2 { font-size: var(--h-hero); letter-spacing: -.038em; line-height: 1.06; max-width: 1050px; }
 .story p { color: #a7c0d5; font-size: 16px; line-height: 1.8; max-width: 520px; margin: 26px auto 30px; }
 
 .hero-foot { position: absolute; bottom: 0; left: 4.8%; right: 4.8%; height: 88px; z-index: 10; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #ffffff18; }
@@ -442,7 +446,7 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 /* ---------- Footer ---------- */
 .footer { position: relative; background: #040a12; color: #dbe8f2; padding: clamp(80px, 10vw, 140px) 0 0; overflow: hidden; }
 .footer-cta { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding-bottom: clamp(60px, 7vw, 100px); border-bottom: 1px solid #ffffff14; }
-.footer-cta h2 { font-size: clamp(40px, 6vw, 96px); color: #fff; }
+.footer-cta h2 { font-size: var(--h-size); color: #fff; }
 .footer-orb {
   width: clamp(150px, 14vw, 200px); aspect-ratio: 1; flex: none; display: grid; place-items: center; align-content: center; gap: 8px; text-align: center;
   border-radius: 50%; background: var(--ice); color: var(--ink); font-size: 13.5px; font-weight: 600; padding: 20px;
@@ -479,7 +483,7 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 @media (max-width: 1100px) {
   .hero-art { left: 44%; width: 62%; }
   .hero-content { left: 6%; }
-  .hero h1 { font-size: 8.5vw; }
+  .hero h1 { font-size: var(--h-hero); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -506,7 +510,7 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
   .hero { min-height: 560px; }
   .hero-content { top: 92px; bottom: auto; left: 7%; width: 88%; justify-content: flex-start; padding-top: 3vh; }
   .hero .eyebrow { font-size: 11px; letter-spacing: .16em; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(50px, 14vw, 76px); line-height: 1.01; }
+  .hero h1 { font-size: var(--h-hero); line-height: 1.01; }
   .hero-desc { font-size: 14px; max-width: 320px; margin: 20px 0 24px; }
   .hero-actions { gap: 16px; }
   .hero-actions .btn { padding: 14px 18px; gap: 18px; font-size: 13.5px; }
@@ -523,7 +527,7 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
   .chapter::before { width: 16px; }
   .chapter.is-active::before { width: 30px; }
   .chapters { gap: 12px; }
-  .story h2 { font-size: 12.5vw; }
+  .story h2 { font-size: var(--h-hero); }
   .story p { font-size: 14px; max-width: 320px; }
   .logo-chip { width: 150px; height: 84px; padding: 18px 22px; }
   .svc-track { grid-template-columns: 1fr; }
@@ -642,7 +646,7 @@ html.cursor-on-dark .cursor-ring { border-color: #bfeaff70; }
 .band-track { display: flex; width: max-content; will-change: transform; }
 .band-row { display: flex; }
 .band-item { display: flex; align-items: center; gap: clamp(22px, 3vw, 48px); padding-right: clamp(22px, 3vw, 48px); }
-.band-item em { font-style: normal; font-family: var(--display); font-weight: 600; font-size: clamp(46px, 8vw, 132px); letter-spacing: -.032em; line-height: 1.05; color: var(--text); white-space: nowrap; }
+.band-item em { font-style: normal; font-family: var(--display); font-weight: 600; font-size: clamp(32px, 4.6vw, 68px); letter-spacing: -.032em; line-height: 1.05; color: var(--text); white-space: nowrap; }
 .band-item em.is-outline { color: transparent; -webkit-text-stroke: 1.5px var(--brand); }
 .band--dark .band-item em { color: #fff; }
 .band--dark .band-item em.is-outline { -webkit-text-stroke-color: #6fcbffaa; }
@@ -684,7 +688,7 @@ html.cursor-on-dark .cursor-ring { border-color: #bfeaff70; }
 }
 @media (min-width: 681px) and (max-width: 999px) and (orientation: portrait) {
   .hero-content { top: 14%; bottom: auto; width: 86%; justify-content: flex-start; }
-  .hero h1 { font-size: 11vw; }
+  .hero h1 { font-size: var(--h-hero); }
   .hero-desc { max-width: 460px; font-size: 16px; }
   .hero-art { left: 40%; top: 60%; width: 58%; height: 33%; }
   .hero-card--2 { right: 7%; top: 76%; }
@@ -694,13 +698,13 @@ html.cursor-on-dark .cursor-ring { border-color: #bfeaff70; }
 }
 @media (max-width: 680px) and (max-height: 760px) {
   .hero-content { top: 78px; padding-top: 2vh; }
-  .hero h1 { font-size: clamp(42px, 12vw, 58px); }
+  .hero h1 { font-size: var(--h-hero); }
   .hero .eyebrow { margin-bottom: 12px; }
   .hero-desc { font-size: 14px; line-height: 1.65; margin: 14px 0 18px; }
   .hero-art { top: 64%; height: 23%; left: 30%; width: 72%; }
   .hero-card--3 { display: none; }
   .hero-foot { height: 56px; }
-  .story h2 { font-size: 11vw; }
+  .story h2 { font-size: var(--h-hero); }
   .story p { margin: 16px auto 20px; }
 }.about-photo--sm { width: 46%; }
 .about-badge { right: -14px; bottom: auto; top: 60%; width: 210px; }
@@ -716,7 +720,7 @@ html.cursor-on-dark .cursor-ring { border-color: #bfeaff70; }
 @media (min-width: 1000px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
   .svc-pin { height: 100vh; height: 100svh; min-height: 0; justify-content: center; padding: clamp(78px, 10vh, 130px) 0 clamp(18px, 4vh, 56px); }
   .svc-head { flex: none; margin-bottom: clamp(18px, 4vh, 64px); }
-  .svc-head .h-lg { font-size: clamp(30px, min(5.2vw, 8vh), 78px); }
+  .svc-head .h-lg { font-size: var(--h-size); }
   .svc-head .eyebrow { margin-bottom: clamp(10px, 2.2vh, 26px); }
   .svc-viewport { flex: 0 1 430px; min-height: 0; }
   .svc-track { height: 100%; }
@@ -792,7 +796,7 @@ p, li, figcaption { text-wrap: pretty; }
 }
 .hero h1 .eyebrow { margin-bottom: clamp(12px, 2.6vh, 28px); }
 @media (min-width: 901px) and (max-height: 760px) {
-  .hero h1 { font-size: clamp(44px, min(7vw, 10.4vh), 96px); }
+  .hero h1 { font-size: var(--h-hero); }
 }
 
 /* ---------- Home services rail: icon-led cards ---------- */
@@ -831,7 +835,7 @@ p, li, figcaption { text-wrap: pretty; }
 .services .svc-track { height: auto; align-items: stretch; }
 @media (min-width: 1000px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
   .services .svc-pin { padding-top: clamp(108px, 13vh, 150px); }
-  .services .svc-head .h-lg { font-size: clamp(30px, min(4.5vw, 8vh), 72px); }
+  .services .svc-head .h-lg { font-size: var(--h-size); }
 }
 @media (min-width: 1000px) and (min-height: 560px) and (max-height: 760px) and (prefers-reduced-motion: no-preference) {
   .svt { padding: 18px 22px; }
