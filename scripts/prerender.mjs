@@ -24,8 +24,8 @@ function page(path, html, data) {
   const description = m.description || ''
   const canonical = SITE + path
   const post = data?.date ? data : undefined
-  // Share image: the article cover, otherwise the photo in the page hero.
-  const hero = html.match(/class="page-hero-bg"><img src="([^"]+)"/)?.[1]
+  // Share image: the article cover, otherwise the page's photo (kept even when banners are off).
+  const hero = html.match(/<section class="page-hero[^"]*" data-share="([^"]+)"/)?.[1]
   const image = SITE + (post?.image?.src || (hero ? hero.replace(base, '/') : '/media/photo/dubai.webp'))
   const hidden = noindex || !seo[path]
   const tags = [

@@ -1,15 +1,52 @@
-import { ArrowUpRight } from 'lucide-react'
+import {
+  ArrowUpRight, BookOpen, Brain, Briefcase, Building2, Compass, Cpu, Crosshair, FileCheck, FileText, Globe, Handshake,
+  MapPin, MessageCircle, Network, Newspaper, PenLine, Search, SearchX, Send, ShieldCheck, Sparkles, UserRound, Users,
+} from 'lucide-react'
 import { url } from '../lib/url'
 import { ALT, photo as src } from '../data/photos'
+import { SHOW_PAGE_BANNERS } from '../config'
 
-// Inner-page hero: breadcrumb, headline, optional lede, actions and photo.
-export default function PageHero({ crumbs = [], eyebrow, title, accent, lede, actions = [], photo, children, compact }) {
+// Icon for the emblem, looked up by the page's photo key.
+const ICONS = {
+  about: Building2, services: Briefcase, clients: Handshake, contact: MessageCircle, blog: Newspaper,
+  apply: Send, 'post-job': PenLine, openings: Search, resume: FileText, outsourcing: Handshake,
+  dubai: MapPin, 'abu-dhabi': MapPin, riyadh: MapPin, dammam: MapPin, india: MapPin,
+  'career-support': Compass, 'employee-handbook': BookOpen, 'employee-reference-check': ShieldCheck, headhunting: Crosshair,
+  'hrms-consulting': Cpu, 'international-recruitment': Globe, manpower: Users, 'orientation-program': Sparkles,
+  'organization-restructuring': Network, 'policies-procedures': FileCheck, 'psychometric-assessments': Brain, recruitment: UserRound,
+}
+
+function Emblem({ Icon }) {
   return (
-    <section className={`page-hero ${photo ? 'has-image' : ''} ${compact ? 'is-compact' : ''}`}>
-      {photo && (
+    <div className="ph-art" aria-hidden="true">
+      <div className="ph-scene">
+        <i className="ph-halo" />
+        <i className="ph-orbit ph-orbit--1" />
+        <i className="ph-orbit ph-orbit--2" />
+        <i className="ph-orbit ph-orbit--3" />
+        <span className="ph-tile"><Icon size={84} strokeWidth={1.2} /></span>
+        <i className="ph-chip ph-chip--1" />
+        <i className="ph-chip ph-chip--2" />
+      </div>
+    </div>
+  )
+}
+
+// Inner-page hero: breadcrumb, headline, optional lede and actions. Shows either the
+// animated emblem or the original photo banner, depending on SHOW_PAGE_BANNERS.
+export default function PageHero({ crumbs = [], eyebrow, title, accent, lede, actions = [], photo, children, compact }) {
+  const banner = SHOW_PAGE_BANNERS && photo
+  const Icon = ICONS[photo] || (photo ? Briefcase : SearchX)
+  const emblem = !banner && (photo || !compact)
+  const layout = banner ? 'has-image' : `is-clean ${emblem ? 'has-emblem' : ''}`
+  return (
+    <section className={`page-hero ${layout} ${compact ? 'is-compact' : ''}`} data-share={photo ? src(photo) : undefined}>
+      {banner ? (
         <div className="page-hero-bg">
           <img src={src(photo)} srcSet={`${src(photo, true)} 720w, ${src(photo)} 1920w`} sizes="(max-width: 900px) 100vw, 66vw" alt={ALT[photo]} fetchPriority="high" />
         </div>
+      ) : (
+        <div className="ph-bg" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
       )}
       <div className="grain" />
       <div className="wrap page-hero-grid">
@@ -32,6 +69,7 @@ export default function PageHero({ crumbs = [], eyebrow, title, accent, lede, ac
           )}
           {children}
         </div>
+        {emblem && <Emblem Icon={Icon} />}
       </div>
     </section>
   )
