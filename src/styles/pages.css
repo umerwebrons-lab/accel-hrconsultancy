@@ -357,3 +357,8 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
 @media (prefers-reduced-motion: reduce) {
   .ph-bg::before, .ph-bg i, .ph-art, .ph-scene, .ph-orbit, .ph-tile, .ph-chip { animation: none; }
 }
+
+/* ---------- Headings in Title Case ---------- */
+h1, h2, h3, h4, h5, h6, .faq summary, .faq-q { text-transform: capitalize; }
+/* The hero headline is split into one span per letter; capitalising those would make it all caps. */
+.hero h1 .ch { text-transform: none; }
