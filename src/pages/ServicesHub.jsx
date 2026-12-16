@@ -7,7 +7,7 @@ import Process from '../components/Process'
 import Testimonials from '../components/Testimonials'
 import Clients from '../components/Clients'
 import Contact from '../components/Contact'
-import { ServiceCardBody } from '../components/Services'
+import ServiceTile from '../components/ServiceTile'
 
 const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileText, Globe, Handshake, Network, ShieldCheck, Sparkles, Users }
 const ALL = [
@@ -24,16 +24,7 @@ export default function ServicesHub() {
       <section className="sec sec--mist">
         <div className="wrap">
           <ul className="cards cards--3 cards--center" data-anim="stagger">
-            {ALL.map((s, i) => {
-              const Icon = ICONS[s.icon]
-              return (
-                <li key={s.href}>
-                  <div className="svc-card" data-spot>
-                    <ServiceCardBody s={s} no={i + 1} Icon={Icon} heading="h2" />
-                  </div>
-                </li>
-              )
-            })}
+            {ALL.map((s, i) => <ServiceTile key={s.href} s={s} index={i} Icon={ICONS[s.icon]} heading="h2" />)}
           </ul>
         </div>
       </section>

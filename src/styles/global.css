@@ -838,7 +838,7 @@ p, li, figcaption { text-wrap: pretty; }
 .svt:hover .svt-no { -webkit-text-stroke-color: var(--accent); }
 .svt-tag { align-self: flex-start; margin-top: clamp(18px, 3.4vh, 30px); padding: 5px 11px; border-radius: 99px; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
   color: var(--ink-accent); background: color-mix(in srgb, var(--accent) 11%, #fff); }
-.svt h3 { margin: 14px 0 10px; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -.022em; line-height: 1.22; color: var(--text); }
+.svt :is(h2, h3) { margin: 14px 0 10px; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -.022em; line-height: 1.22; color: var(--text); }
 .svt p { flex: 1; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
 .svt-link { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e3ecf2; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--ink-accent); }
 .svt-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
@@ -857,7 +857,7 @@ p, li, figcaption { text-wrap: pretty; }
   .svt-icon { width: 46px; height: 46px; border-radius: 14px; }
   .svt-no { font-size: 36px; }
   .svt-tag { margin-top: 14px; }
-  .svt h3 { font-size: 19px; margin: 10px 0 6px; }
+  .svt :is(h2, h3) { font-size: 19px; margin: 10px 0 6px; }
   .svt p { font-size: 13.5px; line-height: 1.55; }
   .svt-link { margin-top: 12px; padding-top: 10px; }
   .svt-arrow { width: 34px; height: 34px; }
@@ -1006,3 +1006,7 @@ p, li, figcaption { text-wrap: pretty; }
 /* Hero: hidden until the intro animation owns it, so the pre-rendered markup never flashes. */
 html.hero-wait .hero :is(.hero-content, .hero-art, .hero-card, .hero-coords, .hero-foot) { opacity: 0; }
 .hero-ribbon { will-change: transform; }
+
+/* The same cards in the services page grid */
+.cards > .svt { width: auto; }
+@media (min-width: 1000px) { .cards.cards--center > .svt { width: calc((100% - 36px) / 3); } }
