@@ -5,10 +5,14 @@ import PageHero from '../components/PageHero'
 import Contact from '../components/Contact'
 import Toc from '../components/Toc'
 import Reading from '../components/Reading'
+import { PhotoDuo, withPhotoBreak } from '../components/Photos'
+import { SHOW_PAGE_PHOTOS } from '../config'
 
 export default function Service({ data, path }) {
   const info = services.find((s) => s.href === path)
   const others = services.filter((s) => s.href !== path)
+  const slug = path.split('/')[2]
+  const html = SHOW_PAGE_PHOTOS ? withPhotoBreak(data.html, `${slug}-3`) : data.html
 
   return (
     <>
@@ -32,7 +36,10 @@ export default function Service({ data, path }) {
               <a href="#contact">Send an enquiry <ArrowUpRight size={15} /></a>
             </div>
           </aside>
-          <div className="prose" dangerouslySetInnerHTML={{ __html: withBase(data.html) }} />
+          <div className="reading-main">
+            {SHOW_PAGE_PHOTOS && <div className="prose-photos"><PhotoDuo names={[slug, `${slug}-2`]} /></div>}
+            <div className="prose" dangerouslySetInnerHTML={{ __html: withBase(html) }} />
+          </div>
         </div>
       </section>
 

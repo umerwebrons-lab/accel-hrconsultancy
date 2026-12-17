@@ -3,6 +3,8 @@ import { url } from '../lib/url'
 import PageHero from '../components/PageHero'
 import Eyebrow from '../components/Eyebrow'
 import Contact from '../components/Contact'
+import { PhotoSplit } from '../components/Photos'
+import { SHOW_PAGE_PHOTOS } from '../config'
 
 const PLANS = [
   { name: 'National', items: ['Industry-specific writers', 'Unlimited modifications', 'Custom-crafted ATS formats', 'Personalised attention', 'Delivery in Word & PDF format', 'Free cover letter writing'] },
@@ -24,10 +26,21 @@ export default function Resume() {
       />
       <section className="sec sec--mist" id="plans">
         <div className="wrap">
-          <header className="block-head">
-            <Eyebrow>Packages</Eyebrow>
-            <h2 className="h-sec">Choose your category and start today</h2>
-          </header>
+          {SHOW_PAGE_PHOTOS ? (
+            <div className="plans-head">
+              <PhotoSplit names={['resume', 'recruitment-3']} flip>
+                <header className="block-head">
+                  <Eyebrow>Packages</Eyebrow>
+                  <h2 className="h-sec">Choose your category and start today</h2>
+                </header>
+              </PhotoSplit>
+            </div>
+          ) : (
+            <header className="block-head">
+              <Eyebrow>Packages</Eyebrow>
+              <h2 className="h-sec">Choose your category and start today</h2>
+            </header>
+          )}
           <ul className="cards cards--3" data-anim="stagger">
             {PLANS.map((p) => (
               <li key={p.name}>

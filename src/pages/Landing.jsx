@@ -10,6 +10,8 @@ import Testimonials from '../components/Testimonials'
 import Contact from '../components/Contact'
 import PostCard from '../components/PostCard'
 import Reading from '../components/Reading'
+import { IndustryExplorer, PhotoSplit } from '../components/Photos'
+import { SHOW_PAGE_PHOTOS } from '../config'
 
 const PAGES = {
   '/services/outsourcing/': { name: 'HR Outsourcing', area: 'Dubai & UAE', photo: 'outsourcing' },
@@ -64,7 +66,9 @@ const cell = (v) => {
   return v
 }
 
-function Section({ s, index, posts }) {
+function Section({ s, index, posts, photo }) {
+  // The page's opening section carries its photos.
+  const lead = SHOW_PAGE_PHOTOS && index === 0 && (s.type === 'prose' || s.type === 'checks')
   if (s.type === 'testimonials') return <Testimonials />
   if (s.type === 'stats') return <Stats items={s.items} />
   if (s.type === 'faq') return <Faq items={s.items} />
@@ -80,6 +84,20 @@ function Section({ s, index, posts }) {
       </section>
     )
   }
+  if (lead) {
+    return (
+      <section className="sec sec--white">
+        <div className="wrap">
+          <PhotoSplit names={[photo, `${photo}-2`]}>
+            <Head s={s} />
+            {s.type === 'prose'
+              ? <div className="prose" dangerouslySetInnerHTML={{ __html: withBase(s.html) }} />
+              : <ul className="checks" data-anim="stagger">{s.items.map((t) => <li key={t}><Check size={16} />{t}</li>)}</ul>}
+          </PhotoSplit>
+        </div>
+      </section>
+    )
+  }
   return (
     <section className={`sec ${index % 2 ? 'sec--mist' : 'sec--white'}`}>
       <div className="wrap">
@@ -91,7 +109,9 @@ function Section({ s, index, posts }) {
         ) : <Head s={s} />}
         {s.type === 'cards' && <Cards items={s.items} />}
         {s.type === 'tabs' && <Tabs tabs={s.tabs} />}
-        {s.type === 'chips' && <ul className="tags" data-anim="stagger">{s.items.map((t) => <li key={t}>{t}</li>)}</ul>}
+        {s.type === 'chips' && (SHOW_PAGE_PHOTOS
+          ? <IndustryExplorer items={s.items} />
+          : <ul className="tags" data-anim="stagger">{s.items.map((t) => <li key={t}>{t}</li>)}</ul>)}
         {s.type === 'checks' && <ul className="checks" data-anim="stagger">{s.items.map((t) => <li key={t}><Check size={16} />{t}</li>)}</ul>}
         {s.type === 'steps' && (
           <ol className={`flow ${s.items[0].text ? 'flow--detailed' : ''}`} data-anim="stagger">
@@ -148,7 +168,7 @@ export default function Landing({ data, path }) {
       >
         {data.hero.stats.length > 0 && <ul className="hero-stats">{data.hero.stats.map((s) => <li key={s.label}><b>{s.value}</b>{s.label}</li>)}</ul>}
       </PageHero>
-      {data.sections.map((s, i) => <Section key={i} s={s} index={i} posts={data.posts} />)}
+      {data.sections.map((s, i) => <Section key={i} s={s} index={i} posts={data.posts} photo={page.photo} />)}
       {path === '/recruitment-agency-india/' && (
         <section className="sec sec--mist">
           <div className="wrap office-row">

@@ -11,6 +11,8 @@ import WhyUs from '../components/WhyUs'
 import Testimonials from '../components/Testimonials'
 import Team from '../components/Team'
 import Contact from '../components/Contact'
+import { IndustryExplorer, PhotoSplit } from '../components/Photos'
+import { SHOW_PAGE_PHOTOS } from '../config'
 import Reading from '../components/Reading'
 
 const SERVICES = [
@@ -29,6 +31,19 @@ const POINTS = [
 ]
 
 export default function Dubai({ data }) {
+  const about = (
+    <>
+          <header className="block-head">
+            <Eyebrow>About us</Eyebrow>
+            <h2 className="h-sec">12+ years of HR excellence in the UAE and GCC</h2>
+          </header>
+          <div className="prose">
+            <p>At Accel HR Consulting, we connect organizations in Dubai and across the UAE with qualified talent from local and international markets. With 15+ years of experience, 3,000+ successful placements, and clients in 15+ countries, our recruitment specialists understand what makes hiring in Dubai unique: speed, compliance, and precision.</p>
+            <p>We support companies in <strong>Oil &amp; Gas, Healthcare, Finance, Technology, Retail, Construction, and Hospitality</strong>, delivering customized hiring solutions for every level, from entry roles to C-suite executives.</p>
+            <p><a href={url('/about/')}>More about Accel HR Consultants</a></p>
+          </div>
+    </>
+  )
   return (
     <>
       <PageHero
@@ -43,18 +58,18 @@ export default function Dubai({ data }) {
       <Clients />
       <Expertise />
       <section className="sec sec--white">
-        <div className="wrap split">
-          <header className="block-head">
-            <Eyebrow>About us</Eyebrow>
-            <h2 className="h-sec">12+ years of HR excellence in the UAE and GCC</h2>
-          </header>
-          <div className="prose">
-            <p>At Accel HR Consulting, we connect organizations in Dubai and across the UAE with qualified talent from local and international markets. With 15+ years of experience, 3,000+ successful placements, and clients in 15+ countries, our recruitment specialists understand what makes hiring in Dubai unique: speed, compliance, and precision.</p>
-            <p>We support companies in <strong>Oil &amp; Gas, Healthcare, Finance, Technology, Retail, Construction, and Hospitality</strong>, delivering customized hiring solutions for every level, from entry roles to C-suite executives.</p>
-            <p><a href={url('/about/')}>More about Accel HR Consultants</a></p>
-          </div>
-        </div>
+        {SHOW_PAGE_PHOTOS
+          ? <div className="wrap"><PhotoSplit names={['dubai', 'dubai-2']}>{about}</PhotoSplit></div>
+          : <div className="wrap split">{about}</div>}
       </section>
+      {SHOW_PAGE_PHOTOS && (
+        <section className="sec sec--mist">
+          <div className="wrap">
+            <header className="block-head"><h2 className="h-sec">Industries we recruit for in Dubai</h2></header>
+            <IndustryExplorer items={['Oil & Gas', 'Healthcare', 'Finance', 'Technology', 'Retail', 'Construction', 'Hospitality']} />
+          </div>
+        </section>
+      )}
       <Stats />
       <section className="sec sec--mist">
         <div className="wrap">

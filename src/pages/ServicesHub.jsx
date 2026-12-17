@@ -8,6 +8,8 @@ import Testimonials from '../components/Testimonials'
 import Clients from '../components/Clients'
 import Contact from '../components/Contact'
 import ServiceTile from '../components/ServiceTile'
+import { IndustryExplorer } from '../components/Photos'
+import { SHOW_PAGE_PHOTOS } from '../config'
 
 const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileText, Globe, Handshake, Network, ShieldCheck, Sparkles, Users }
 const ALL = [
@@ -34,7 +36,9 @@ export default function ServicesHub() {
         <div className="wrap">
           <Eyebrow>Industries we serve</Eyebrow>
           <h2 className="h-sec">Outsourced industry categories</h2>
-          <ul className="tags" data-anim="stagger">{INDUSTRIES.map((i) => <li key={i}>{i}</li>)}</ul>
+          {SHOW_PAGE_PHOTOS
+            ? <div style={{ marginTop: 32 }}><IndustryExplorer items={INDUSTRIES} /></div>
+            : <ul className="tags" data-anim="stagger">{INDUSTRIES.map((i) => <li key={i}>{i}</li>)}</ul>}
         </div>
       </section>
       <Testimonials />

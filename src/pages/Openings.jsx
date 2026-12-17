@@ -4,6 +4,10 @@ import PageHero from '../components/PageHero'
 import Faq from '../components/Faq'
 import Expertise from '../components/Expertise'
 import Contact from '../components/Contact'
+import { ALT, photo } from '../data/photos'
+import { SHOW_PAGE_PHOTOS } from '../config'
+
+const Wrap = ({ children }) => (SHOW_PAGE_PHOTOS ? <div>{children}</div> : children)
 
 export default function Openings({ data }) {
   return (
@@ -19,11 +23,14 @@ export default function Openings({ data }) {
       />
       <section className="sec sec--mist">
         <div className="wrap">
-          <div className="empty-card">
-            <Briefcase size={34} />
-            <h2 className="h-sec">No roles are listed right now</h2>
-            <p>Our recruiters are always building shortlists. Send us your CV and we will contact you when a matching role opens.</p>
-            <a className="btn btn--blue" href={url('/apply-for-jobs/')}>Send your CV <ArrowUpRight size={16} /></a>
+          <div className={`empty-card ${SHOW_PAGE_PHOTOS ? 'has-photo' : ''}`}>
+            {SHOW_PAGE_PHOTOS && <img src={photo('openings')} alt={ALT.openings} loading="lazy" />}
+            <Wrap>
+              <Briefcase size={34} />
+              <h2 className="h-sec">No roles are listed right now</h2>
+              <p>Our recruiters are always building shortlists. Send us your CV and we will contact you when a matching role opens.</p>
+              <a className="btn btn--blue" href={url('/apply-for-jobs/')}>Send your CV <ArrowUpRight size={16} /></a>
+            </Wrap>
           </div>
         </div>
       </section>

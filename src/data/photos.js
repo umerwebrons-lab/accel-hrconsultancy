@@ -33,3 +33,34 @@ export const ALT = {
 ALT.about = 'Consulting team in a working session'
 
 export const photo = (name, small) => url(`/media/photo/${name}${small ? '-sm' : ''}.webp`)
+
+Object.assign(ALT, {
+  'career-support-2': 'Career adviser in conversation with a candidate',
+  'career-support-3': 'Confident professional in an office',
+  'employee-handbook-2': 'Colleagues discussing company guidelines around a table',
+  'employee-handbook-3': 'Manager reading through HR documents',
+  'employee-reference-check-2': 'HR specialist on a phone call at a desk',
+  'employee-reference-check-3': 'Professional reviewing candidate paperwork',
+  'headhunting-2': 'Senior executives in discussion',
+  'headhunting-3': 'Handshake between two professionals in an office',
+  'hrms-consulting-2': 'HR data dashboard on a laptop',
+  'hrms-consulting-3': 'Two colleagues working through software on a laptop',
+  'international-recruitment-2': 'Open passport with visa stamps',
+  'international-recruitment-3': 'International team of professionals',
+  'recruitment-2': 'Interviewer shaking hands with a candidate',
+  'recruitment-3': 'Interviewer reading a candidate’s CV',
+  'manpower-2': 'Supervisor walking through a warehouse with a colleague',
+  'organization-restructuring-2': 'Manager planning with sticky notes on a glass wall',
+  'orientation-program-2': 'New colleagues laughing together at a desk',
+  'policies-procedures-2': 'Consultants reviewing policy documents together',
+  'psychometric-assessments-2': 'Candidate completing an online assessment',
+  'outsourcing-2': 'HR specialist working on payroll figures',
+  'about-2': 'Two colleagues celebrating at work',
+  'dubai-2': 'Sheikh Zayed Road and the Dubai skyline',
+  'abu-dhabi-2': 'Abu Dhabi skyline from the water',
+  'riyadh-2': 'Riyadh cityscape with Al Faisaliah Tower',
+  'dammam-2': 'Mosque on the corniche in Saudi Arabia’s Eastern Province',
+  'india-2': 'Professionals in a team meeting',
+  'pune': 'Pune, India',
+  'madinah': 'Madinah, Saudi Arabia',
+})

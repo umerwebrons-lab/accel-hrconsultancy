@@ -8,6 +8,8 @@ import Global from '../components/Global'
 import Testimonials from '../components/Testimonials'
 import Team from '../components/Team'
 import Contact from '../components/Contact'
+import { PhotoSplit } from '../components/Photos'
+import { SHOW_PAGE_PHOTOS } from '../config'
 
 const REASONS = [
   'It’s a firm headed by passionate and successful business leaders',
@@ -18,6 +20,19 @@ const REASONS = [
 ]
 
 export default function AboutPage() {
+  const who = (
+    <>
+          <header className="block-head">
+            <Eyebrow>Who we are</Eyebrow>
+            <h2 className="h-sec">Commitment to exceptional recruitment and HR services</h2>
+          </header>
+          <div className="prose">
+            <p>Accel Human Resource Consultants has been offering HR and recruitment solutions in <a href={url('/recruitment-agency-india/')}>India</a>, the <a href={url('/recruitment-agency-dubai/')}>UAE</a> and abroad for the past 12 years. We have successfully placed over 3,000 candidates in more than 15 countries worldwide including Philippines, India, Congo, Kenya, Nigeria, Spain, Egypt, Afghanistan, Singapore &amp; Malaysia.</p>
+            <p>We provide HR solutions to over 400 global clients in various sectors such as travel and tourism, construction, pharma, hospital, retail, media, marketing, e-commerce, hospitality, logistics, consulting, engineering, and manufacturing.</p>
+            <p>One of the leading UAE-based recruitment and human resources firms, Accel Human Resource Consultants works with both employers and candidates and that is why we understand both sides of the recruitment process. At Accel, we have a dedicated team of recruiters, headhunters, and consultants that pay attention to even the smallest of the details to create efficient employer-candidate connections.</p>
+          </div>
+    </>
+  )
   return (
     <>
       <PageHero
@@ -29,17 +44,9 @@ export default function AboutPage() {
         actions={[{ label: 'Talk to our team', href: '#contact' }, { label: 'Our services', href: '/services/' }]}
       />
       <section className="sec sec--white">
-        <div className="wrap split">
-          <header className="block-head">
-            <Eyebrow>Who we are</Eyebrow>
-            <h2 className="h-sec">Commitment to exceptional recruitment and HR services</h2>
-          </header>
-          <div className="prose">
-            <p>Accel Human Resource Consultants has been offering HR and recruitment solutions in <a href={url('/recruitment-agency-india/')}>India</a>, the <a href={url('/recruitment-agency-dubai/')}>UAE</a> and abroad for the past 12 years. We have successfully placed over 3,000 candidates in more than 15 countries worldwide including Philippines, India, Congo, Kenya, Nigeria, Spain, Egypt, Afghanistan, Singapore &amp; Malaysia.</p>
-            <p>We provide HR solutions to over 400 global clients in various sectors such as travel and tourism, construction, pharma, hospital, retail, media, marketing, e-commerce, hospitality, logistics, consulting, engineering, and manufacturing.</p>
-            <p>One of the leading UAE-based recruitment and human resources firms, Accel Human Resource Consultants works with both employers and candidates and that is why we understand both sides of the recruitment process. At Accel, we have a dedicated team of recruiters, headhunters, and consultants that pay attention to even the smallest of the details to create efficient employer-candidate connections.</p>
-          </div>
-        </div>
+        {SHOW_PAGE_PHOTOS
+          ? <div className="wrap"><PhotoSplit names={['about', 'about-2']}>{who}</PhotoSplit></div>
+          : <div className="wrap split">{who}</div>}
       </section>
       <Stats />
       <section className="sec sec--mist">
