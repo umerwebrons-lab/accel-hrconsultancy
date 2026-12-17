@@ -399,7 +399,7 @@
   "excerpt": "The UAE job market is changing faster than ever before. If you landed a good job five years ago with certain skills, those same skills might not be enough",
   "topic": "Careers",
   "read": 25,
-  "image": null
+  "image": {"src": "/media/photo/post-dubai-uae-demanding-jobs.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "blue-collar-vs-white-collar",
@@ -423,7 +423,7 @@
   "excerpt": "A notice period is the time between informing your employer you're leaving (or being told you're terminated) and your actual last working day. In the UAE,",
   "topic": "UAE HR & Law",
   "read": 11,
-  "image": null
+  "image": {"src": "/media/photo/post-uae-notice-period.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "uae-work-visa",
@@ -433,7 +433,7 @@
   "excerpt": "A UAE work visa is an official authorization that allows foreign nationals to legally work and reside in the United Arab Emirates. It consists of three",
   "topic": "UAE HR & Law",
   "read": 6,
-  "image": null
+  "image": {"src": "/media/photo/post-uae-work-visa.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "uae-labour-card",
@@ -443,7 +443,7 @@
   "excerpt": "The Must-Have Document for Every UAE Professional",
   "topic": "UAE HR & Law",
   "read": 10,
-  "image": null
+  "image": {"src": "/media/photo/post-uae-labour-card.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "probation-period-uae",
@@ -453,7 +453,7 @@
   "excerpt": "In the UAE, the probation period under the new Labour Law (Federal Decree-Law No. 33 of 2021) is limited to six months maximum. Employers can end employment",
   "topic": "UAE HR & Law",
   "read": 4,
-  "image": null
+  "image": {"src": "/media/photo/post-probation-period-uae.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "al-hofuf-recruitment-agencies",
@@ -463,7 +463,7 @@
   "excerpt": "Recruitment agencies hiring in Al Hofuf and Al-Ahsa, from oilfield contractors to retail and households, with Saudi licensing rules and fees.",
   "topic": "Recruitment",
   "read": 5,
-  "image": null
+  "image": {"src": "/media/photo/post-al-hofuf-recruitment-agencies.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "khamis-mushait-recruitment-agencies",
@@ -473,7 +473,7 @@
   "excerpt": "Recruitment agencies hiring for Khamis Mushait's traders, retailers and hospitals, Saudization rules to check first, and Saudi fee rules.",
   "topic": "Recruitment",
   "read": 4,
-  "image": null
+  "image": {"src": "/media/photo/post-khamis-mushait-recruitment-agencies.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "buraydah-recruitment-agencies",
@@ -483,7 +483,7 @@
   "excerpt": "Recruitment agencies hiring for Buraydah and Qassim employers, seasonal date-harvest hiring, household recruitment via Musaned, and fees.",
   "topic": "Recruitment",
   "read": 5,
-  "image": null
+  "image": {"src": "/media/photo/post-buraydah-recruitment-agencies.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "al-kharj-recruitment-agencies",
@@ -493,7 +493,7 @@
   "excerpt": "Recruitment agencies that hire for Al Kharj's dairy, food and factory employers, how the Riyadh commute affects hiring, and Saudi fee rules.",
   "topic": "Recruitment",
   "read": 5,
-  "image": null
+  "image": {"src": "/media/photo/post-al-kharj-recruitment-agencies.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "taif-recruitment-agencies",
@@ -503,7 +503,7 @@
   "excerpt": "Recruitment agencies hiring in Ta'if for hospitality, retail and household roles, plus seasonal hiring tips, Saudi licensing rules and typical fees.",
   "topic": "Recruitment",
   "read": 5,
-  "image": null
+  "image": {"src": "/media/photo/post-taif-recruitment-agencies.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "al-mubarraz-recruitment-agencies",
@@ -513,7 +513,7 @@
   "excerpt": "Recruitment agencies and licensed offices for Al Mubarraz, Nitaqat tips for small businesses, hiring household workers via Musaned, and fees.",
   "topic": "Recruitment",
   "read": 5,
-  "image": null
+  "image": {"src": "/media/photo/post-al-mubarraz-recruitment-agencies.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "hafr-al-batin-recruitment-agencies",
@@ -523,7 +523,7 @@
   "excerpt": "How hiring works in Hafr Al Batin, which recruitment agencies and licensed offices to use, relocation tips and Saudi recruitment fee rules.",
   "topic": "Recruitment",
   "read": 4,
-  "image": null
+  "image": {"src": "/media/photo/post-hafr-al-batin-recruitment-agencies.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "jubail-recruitment-agencies",
@@ -533,7 +533,7 @@
   "excerpt": "Recruitment agencies hiring for Jubail's plants and contractors, how shutdown hiring works, Saudi licensing and fees, and what to ask before you sign.",
   "topic": "Recruitment",
   "read": 6,
-  "image": null
+  "image": {"src": "/media/photo/post-jubail-recruitment-agencies.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "yanbu-recruitment-agencies",
@@ -543,7 +543,7 @@
   "excerpt": "Which recruitment agencies hire for Yanbu's refineries, contractors and households, what they charge under Saudi rules, and how to choose one.",
   "topic": "Recruitment",
   "read": 5,
-  "image": null
+  "image": {"src": "/media/photo/post-yanbu-recruitment-agencies.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "recruitment-agencies-in-najran",
@@ -553,7 +553,7 @@
   "excerpt": "How hiring works in Najran, which recruitment agencies and licensed offices to use, Nitaqat tips for small employers, and Saudi fee rules.",
   "topic": "Recruitment",
   "read": 4,
-  "image": null
+  "image": {"src": "/media/photo/post-recruitment-agencies-in-najran.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "recruitment-agencies-in-abha",
@@ -563,7 +563,7 @@
   "excerpt": "Recruitment agencies hiring for Abha's hotels, hospitals and businesses as Asir tourism grows, with pre-opening tips, Saudi rules and fees.",
   "topic": "Recruitment",
   "read": 5,
-  "image": null
+  "image": {"src": "/media/photo/post-recruitment-agencies-in-abha.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "recruitment-agencies-in-tabuk",
@@ -573,7 +573,7 @@
   "excerpt": "Recruitment agencies hiring for Tabuk employers, from farms and households to NEOM-area project roles, with Saudi licensing rules and fees.",
   "topic": "Recruitment",
   "read": 5,
-  "image": null
+  "image": {"src": "/media/photo/post-recruitment-agencies-in-tabuk.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "recruitment-agencies-in-medina",
@@ -583,7 +583,7 @@
   "excerpt": "Recruitment agencies hiring for Medina hotels, hospitals and new projects, how to check a licence on Musaned, Haram-area hiring, relocation and typical fees.",
   "topic": "Recruitment",
   "read": 5,
-  "image": null
+  "image": {"src": "/media/photo/post-recruitment-agencies-in-medina.webp", "w": 1200, "h": 675}
  },
  {
   "slug": "what-is-the-recruitment-process-and-how-do-recruiting-companies-work",
