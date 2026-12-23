@@ -65,21 +65,32 @@ export default function Preloader({ onDone }) {
     let dead = false, exited = false, tl = null, raf = 0
     const dpr = Math.min(2, window.devicePixelRatio || 1)
 
-    const build = async () => {
-      const W = window.innerWidth, H = window.innerHeight
-      const small = W < 700
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px'
+    // Layout and grain are ready at once, so something moves from the very first frame.
+    const W = window.innerWidth, H = window.innerHeight
+    const small = W < 700
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px'
+    const mw = small ? Math.min(W * 0.52, 220) : Math.min(W * 0.2, 270)
+    const mh = mw * (575 / 600) // accel-mark.png is 600 × 575
+    const fs = small ? 34 : 46
+    const gap = small ? 34 : 44
+    const mx = (W - mw) / 2, my = Math.max(70, (H - (mh + gap + fs * 1.05)) / 2 - (small ? 26 : 22))
+    const wy = my + mh + gap, wh = Math.ceil(fs * 1.25)
+    // Loose grain across the page, thicker toward the bottom right.
+    for (let i = 0; i < (small ? 380 : 780); i++) {
+      noise.push({
+        x: W * (1 - Math.pow(Math.random(), 1.9) * 0.95), y: H * (1 - Math.pow(Math.random(), 1.5) * 0.9),
+        r: Math.random() < 0.82 ? 1 : 1.8, a: 0.18 + Math.random() * 0.4, k: Math.random(),
+      })
+    }
+    layout = { W, H, mx, my, mw, mh, wx: 0, wy, ww: 0, wh }
+    const tagEl = ref.current && ref.current.querySelector('.pl-tag')
+    if (tagEl) tagEl.style.top = wy + wh + (small ? 14 : 18) + 'px'
 
+    // The logo and wordmark bitmaps fill in as soon as their assets are ready.
+    const buildMark = async () => {
       const img = await loadImage(asset('brand/accel-mark.png'))
-      const mw = small ? Math.min(W * 0.52, 220) : Math.min(W * 0.2, 270)
-      const mh = img ? mw * (img.naturalHeight / img.naturalWidth) : mw
-      const fs = small ? 34 : 46
-      const gap = small ? 34 : 44
-      const total = mh + gap + fs * 1.05
-      const mx = (W - mw) / 2, my = Math.max(70, (H - total) / 2 - (small ? 26 : 22))
-      const wy = my + mh + gap
-
+      if (dead) return
       // Mark bitmap, brightened so the blues read on the dark curtain.
       if (img) {
         markBmp = document.createElement('canvas')
@@ -113,35 +124,27 @@ export default function Preloader({ onDone }) {
           }
         }
       }
+    }
 
+    const buildWord = async () => {
       // Wordmark bitmap (manual tracking so it matches the old DOM wordmark).
       const display = getComputedStyle(document.documentElement).getPropertyValue('--display').trim() || 'sans-serif'
-      try { await Promise.race([document.fonts.load(`800 ${fs}px ${display}`), new Promise((r) => setTimeout(r, 900))]) } catch { /* fonts API */ }
+      try { await Promise.race([document.fonts.load(`800 ${fs}px ${display}`), new Promise((r) => setTimeout(r, 300))]) } catch { /* fonts API */ }
       const track = fs * 0.22
       const wc = document.createElement('canvas').getContext('2d')
       wc.font = `800 ${fs}px ${display}`
       const widths = WORD.split('').map((c) => wc.measureText(c).width)
       const ww = Math.ceil(widths.reduce((a, b) => a + b, 0) + track * (WORD.length - 1)) + 4
-      const wh = Math.ceil(fs * 1.25)
-      wordBmp = document.createElement('canvas')
-      wordBmp.width = Math.round(ww * dpr); wordBmp.height = Math.round(wh * dpr)
-      const c2 = wordBmp.getContext('2d')
+      if (dead) return
+      const bmp = document.createElement('canvas')
+      bmp.width = Math.round(ww * dpr); bmp.height = Math.round(wh * dpr)
+      const c2 = bmp.getContext('2d')
       c2.scale(dpr, dpr)
       c2.font = `800 ${fs}px ${display}`; c2.fillStyle = '#fff'; c2.textBaseline = 'alphabetic'
       let cx = 2
       WORD.split('').forEach((c, i) => { c2.fillText(c, cx, fs); cx += widths[i] + track })
-
-      // Loose grain across the page, thicker toward the bottom right.
-      for (let i = 0; i < (small ? 380 : 780); i++) {
-        noise.push({
-          x: W * (1 - Math.pow(Math.random(), 1.9) * 0.95), y: H * (1 - Math.pow(Math.random(), 1.5) * 0.9),
-          r: Math.random() < 0.82 ? 1 : 1.8, a: 0.18 + Math.random() * 0.4, k: Math.random(),
-        })
-      }
-
-      layout = { W, H, mx, my, mw, mh, wx: (W - ww) / 2, wy, ww, wh }
-      const tag = ref.current && ref.current.querySelector('.pl-tag')
-      if (tag) tag.style.top = wy + wh + (small ? 14 : 18) + 'px'
+      layout.ww = ww; layout.wx = (W - ww) / 2
+      wordBmp = bmp
     }
 
     const draw = () => {
@@ -226,11 +229,11 @@ export default function Preloader({ onDone }) {
     let introDone
     const introFinished = new Promise((r) => { introDone = r })
 
-    build().catch(() => {}).finally(() => {
-      if (dead) return
-      raf = requestAnimationFrame(tick)
-      startIntro().eventCallback('onComplete', () => introDone())
-    })
+    buildMark().catch(() => {})
+    buildWord().catch(() => {})
+    ref.current.classList.add('is-live')
+    raf = requestAnimationFrame(tick)
+    startIntro().eventCallback('onComplete', () => introDone())
     // Lift once the intro has played and the page's assets are ready; never hold longer than 7s.
     Promise.all([loaded, introFinished]).then(() => { if (!dead) exit() })
     const failsafe = setTimeout(() => { if (!dead) exit() }, 7000)
