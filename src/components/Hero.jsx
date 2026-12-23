@@ -11,7 +11,8 @@ const CHAPTERS = ['People', 'Connection', 'Potential']
 const CHAPTER_AT = [0, 0.5, 0.97]
 
 // Real Accel people orbit chapter two: "Great people."
-const FACES = [...leadership, ...team].slice(0, 8)
+const byName = Object.fromEntries([...leadership, ...team].map((p) => [p.name, p]))
+const FACES = ['Yash Sainani', 'Ankur', 'Muskaan Jethmalani', 'Evita', 'Kiran', 'Isha Pandey', 'Rupesh Udamle', 'Amandeep Kaur'].map((n) => byName[n])
 const FACE_POS = [
   [10, 20, 1.1], [24, 78, 0.8], [6, 54, 0.7], [33, 14, 0.6],
   [88, 22, 1], [76, 82, 0.9], [93, 58, 0.7], [66, 12, 0.6],
