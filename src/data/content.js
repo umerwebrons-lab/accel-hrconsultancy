@@ -27,11 +27,11 @@ export const nav = [
 ]
 
 export const locations = [
-  { title: 'Dubai', note: 'UAE head office', href: '/recruitment-agency-dubai/' },
+  { title: 'Dubai', note: 'UAE office', href: '/recruitment-agency-dubai/' },
   { title: 'Abu Dhabi', note: 'United Arab Emirates', href: '/recruitment-agency-abu-dhabi/' },
   { title: 'Riyadh', note: 'Saudi Arabia', href: '/recruitment-agency-riyadh/' },
   { title: 'Dammam', note: 'Saudi Arabia', href: '/recruitment-agency-dammam/' },
-  { title: 'India', note: 'Pune office', href: '/recruitment-agency-india/' },
+  { title: 'India', note: 'Pune head quarters', href: '/recruitment-agency-india/' },
 ]
 
 export const careers = [
@@ -122,16 +122,16 @@ export const offices = [
   {
     flag: asset('brand/flag-ae.webp'),
     city: 'Dubai',
-    title: 'UAE (Head Office)',
+    title: 'UAE Office',
     address: '108, First Floor, Al Nasr Plaza, Oud Metha, Dubai, UAE',
     phone: '+971 4 396 9600',
     phoneHref: 'tel:+97143969600',
   },
   {
     flag: asset('brand/flag-in.png'),
-    city: 'Pune',
+    city: 'Pune · Head Quarters',
     title: 'India Office',
-    address: 'Office No: 1505, A1 Tower, Boulevard Towers, Sadhu Vaswani Chowk, Camp, Pune (Head Quarters), India',
+    address: 'Office No: 1505, A1 Tower, Boulevard Towers, Sadhu Vaswani Chowk, Camp, Pune, India',
     phone: '+91 20 2998 5016',
     phoneHref: 'tel:+912029985016',
   },
@@ -195,4 +195,5 @@ export const team = [
   t('ritika-varshney', 'Ritika Varshney', 'Sr. Recruitment Consultant'),
   t('simran', 'Simran', 'Recruitment Consultant'),
   t('madhuri-vanga', 'Madhuri Vanga', 'Recruitment Consultant'),
+  t('nikita-gupta', 'Nikita Gupta', 'Senior Executive Recruiter'),
 ]

@@ -6,8 +6,8 @@ import { ALT, photo } from '../data/photos'
 import { SHOW_PAGE_PHOTOS } from '../config'
 
 const LOCATIONS = [
-  { title: 'UAE Head Office', photo: 'dubai', address: offices[0].address, phone: offices[0].phone, href: offices[0].phoneHref, map: 'Al Nasr Plaza, Oud Metha, Dubai' },
-  { title: 'India Office', photo: 'pune', address: `${offices[1].address.replace(', India', '')} 411001, India`, phone: offices[1].phone, href: offices[1].phoneHref, map: 'Boulevard Towers, Sadhu Vaswani Chowk, Camp, Pune' },
+  { title: 'UAE Office', photo: 'dubai', address: offices[0].address, phone: offices[0].phone, href: offices[0].phoneHref, map: 'Al Nasr Plaza, Oud Metha, Dubai' },
+  { title: 'India Head Quarters', photo: 'pune', address: `${offices[1].address.replace(', India', '')} 411001, India`, phone: offices[1].phone, href: offices[1].phoneHref, map: 'Boulevard Towers, Sadhu Vaswani Chowk, Camp, Pune' },
   { title: 'KSA Office', photo: 'madinah', address: 'Street Number 22, Industrial City (MODON), Madinah, Saudi Arabia', map: 'Industrial City MODON, Madinah' },
 ]
 const maps = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
@@ -46,7 +46,7 @@ export default function ContactUs() {
               </article>
             ))}
           </div>
-          <iframe className="map" title="Accel UAE head office on Google Maps" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(LOCATIONS[0].map)}&z=15&output=embed`} />
+          <iframe className="map" title="Accel UAE office on Google Maps" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(LOCATIONS[0].map)}&z=15&output=embed`} />
         </div>
       </section>
     </>
