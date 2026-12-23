@@ -71,7 +71,7 @@ export const expertise = [
 
 export const countries = [
   'UAE', 'KSA', 'Qatar', 'Kuwait', 'Oman', 'Bahrain', 'USA', 'Spain', 'Mauritius',
-  'Egypt', 'Turkey', 'India', 'Singapore', 'Malaysia', 'Afghanistan', 'Iraq', 'Jordan',
+  'Egypt', 'Turkey', 'India', 'Singapore', 'Malaysia', 'Jordan', 'Thailand', 'Azerbaijan', 'Georgia', 'Armenia',
 ]
 
 export const pillars = [
@@ -131,7 +131,7 @@ export const offices = [
     flag: asset('brand/flag-in.png'),
     city: 'Pune',
     title: 'India Office',
-    address: 'Office No: 1505, A1 Tower, Boulevard Towers, Sadhu Vaswani Chowk, Camp, Pune, India',
+    address: 'Office No: 1505, A1 Tower, Boulevard Towers, Sadhu Vaswani Chowk, Camp, Pune (Head Quarters), India',
     phone: '+91 20 2998 5016',
     phoneHref: 'tel:+912029985016',
   },
@@ -194,7 +194,5 @@ export const team = [
   t('priyanka-roy', 'Priyanka Roy', 'Sr. Recruitment Consultant'),
   t('ritika-varshney', 'Ritika Varshney', 'Sr. Recruitment Consultant'),
   t('simran', 'Simran', 'Recruitment Consultant'),
-  t('hiral-mehta', 'Hiral Mehta', 'Recruitment Consultant'),
   t('madhuri-vanga', 'Madhuri Vanga', 'Recruitment Consultant'),
-  t('nikita-dsouza', "Nikita D'souza", 'Associate Consultant'),
 ]

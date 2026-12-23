@@ -22,7 +22,7 @@ export default function Global() {
       <div className="wrap global-grid">
         <div className="global-copy">
           <Eyebrow light>Our global footprint</Eyebrow>
-          <Lines as="h2" className="h-lg" lines={['Rooted in Dubai.', <span key="a" className="accent">Delivering across 17 countries.</span>]} />
+          <Lines as="h2" className="h-lg" lines={['Rooted in Dubai.', <span key="a" className="accent">Delivering across 19 countries.</span>]} />
           <p data-anim="fade">
             We have successfully delivered HR projects and recruitment services across the GCC, Asia, Africa, Europe and the Americas, helping companies scale globally.
           </p>

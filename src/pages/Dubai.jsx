@@ -25,7 +25,7 @@ const SERVICES = [
 ]
 
 const POINTS = [
-  'Global HR projects and recruitment in UAE, KSA, Qatar, Kuwait, Oman, Bahrain, USA, Spain, Mauritius, Egypt, Turkey, India, Singapore, Malaysia, Afghanistan, Iraq, and Jordan with tailored expertise.',
+  'Global HR projects and recruitment in UAE, KSA, Qatar, Kuwait, Oman, Bahrain, USA, Spain, Mauritius, Egypt, Turkey, India, Singapore, Malaysia, Jordan, Thailand, Azerbaijan, Georgia, and Armenia with tailored expertise.',
   'Over 12 years of HR expertise delivering innovative, client-focused solutions across diverse global industries with proven success.',
   'Serving 400+ clients in Aviation, Automotive, Banking, BPO, IT, Pharma, Retail, and more with customized HR solutions for diverse needs.',
 ]
