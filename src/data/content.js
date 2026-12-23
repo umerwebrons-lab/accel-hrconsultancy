@@ -88,18 +88,18 @@ export const stats = [
 ]
 
 export const services = [
-  { icon: 'Compass', title: 'Career Support Services', href: '/services/career-support/', text: 'Personalized guidance to enhance career growth and job search success.', tag: 'Candidates' },
+  { icon: 'Briefcase', title: 'Recruitment Services', href: '/services/recruitment/', text: 'End-to-end hiring solutions for diverse industries.', tag: 'Recruitment' },
+  { icon: 'Cpu', title: 'HRMS Consulting Services', href: '/services/hrms-consulting/', text: 'Expert solutions for optimizing Human Resource Management Systems.', tag: 'HR Technology' },
   { icon: 'BookOpen', title: 'Employee Handbook', href: '/services/employee-handbook/', text: 'Comprehensive manuals outlining workplace policies and employee expectations.', tag: 'HR Consulting' },
   { icon: 'ShieldCheck', title: 'Employees Reference Check', href: '/services/employee-reference-check/', text: "Thorough verification of candidates' professional backgrounds and references.", tag: 'Screening' },
   { icon: 'Crosshair', title: 'Headhunting Services', href: '/services/headhunting/', text: 'Targeted recruitment of top-tier talent for specialized roles.', tag: 'Executive Search' },
-  { icon: 'Cpu', title: 'HRMS Consulting Services', href: '/services/hrms-consulting/', text: 'Expert solutions for optimizing Human Resource Management Systems.', tag: 'HR Technology' },
   { icon: 'Globe', title: 'International Recruitments', href: '/services/international-recruitment/', text: 'Seamless hiring solutions for global talent acquisition.', tag: 'Global Talent' },
   { icon: 'Users', title: 'Manpower Services', href: '/services/manpower/', text: 'Efficient staffing solutions tailored to organizational needs.', tag: 'Staffing' },
   { icon: 'Sparkles', title: 'Orientation Program', href: '/services/orientation-program/', text: 'Structured onboarding to integrate new employees effectively.', tag: 'Onboarding' },
   { icon: 'Network', title: 'Organization Restructuring', href: '/services/organization-restructuring/', text: 'Strategic realignment of business structures for improved efficiency.', tag: 'Strategy' },
   { icon: 'FileCheck', title: 'Policies & Procedures', href: '/services/policies-procedures/', text: 'Customized frameworks to ensure compliance and operational clarity.', tag: 'Compliance' },
   { icon: 'Brain', title: 'Psychometric Assessments', href: '/services/psychometric-assessments/', text: "In-depth evaluations to match candidates' skills and personalities.", tag: 'Assessment' },
-  { icon: 'Briefcase', title: 'Recruitment Services', href: '/services/recruitment/', text: 'End-to-end hiring solutions for diverse industries.', tag: 'Recruitment' },
+  { icon: 'Compass', title: 'Career Support Services', href: '/services/career-support/', text: 'Personalized guidance to enhance career growth and job search success.', tag: 'Candidates' },
 ]
 
 export const process = [
