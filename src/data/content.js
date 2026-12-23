@@ -51,21 +51,21 @@ export const clients = [
 export const expertise = [
   {
     no: '01',
-    href: '/services/hrms-consulting/',
-    kicker: 'Build your foundation',
-    title: 'HR Consultancy',
-    text: 'Expert support in employee policies, compliance and HR strategy: the people-first systems that turn a growing workforce into a thriving business.',
-    icon: 'Building2',
-    points: ['Policies & procedures', 'Employee handbook', 'HRMS consulting'],
-  },
-  {
-    no: '02',
     href: '/services/recruitment/',
     kicker: 'Find your people',
     title: 'Recruitment Services',
     text: 'Sourcing top-tier talent across sectors for permanent and project-based roles, from specialist hires to senior leadership.',
     icon: 'UserSearch',
     points: ['Headhunting', 'Manpower', 'International hiring'],
+  },
+  {
+    no: '02',
+    href: '/services/hrms-consulting/',
+    kicker: 'Build your foundation',
+    title: 'HR Consultancy',
+    text: 'Expert support in employee policies, compliance and HR strategy: the people-first systems that turn a growing workforce into a thriving business.',
+    icon: 'Building2',
+    points: ['Policies & procedures', 'Employee handbook', 'HRMS consulting'],
   },
 ]
 
