@@ -594,13 +594,17 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
    ========================================================================== */
 
 /* ---------- Preloader ---------- */
-.preloader { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, #0d2b4a, var(--ink) 65%); color: #fff; clip-path: ellipse(150% 150% at 50% 0%); }
+.preloader { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, #0d2b4a, var(--ink) 65%); color: #fff; will-change: transform; }
+/* While the preloader covers the screen, the page behind it is not painted at all. */
+html.pl-cover .preloader ~ * { visibility: hidden; }
 .pl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* First-paint grain: alive while the page script boots, then the canvas takes over. */
-.preloader::before { content: ""; position: absolute; inset: -40px; pointer-events: none; background-image: radial-gradient(#bfe6ff 0.8px, transparent 1.2px), radial-gradient(#bfe6ff 0.6px, transparent 1px); background-size: 23px 29px, 37px 31px; background-position: 0 0, 11px 7px; -webkit-mask-image: radial-gradient(120% 120% at 100% 100%, #000 10%, transparent 75%); mask-image: radial-gradient(120% 120% at 100% 100%, #000 10%, transparent 75%); opacity: 0; animation: pl-grain-in 1.2s .15s ease-out forwards, pl-grain-drift 9s linear infinite; transition: opacity .6s ease; }
-.preloader.is-live::before { opacity: 0 !important; animation: none; }
-@keyframes pl-grain-in { to { opacity: .32; } }
-@keyframes pl-grain-drift { to { background-position: 46px 0, 85px 7px; } }
+/* First-paint grain: alive while the page script boots (moved by the compositor), then the drawn grain takes over. */
+.preloader::before { content: ""; position: absolute; inset: -60px; pointer-events: none; background-image: radial-gradient(#bfe6ff 0.8px, transparent 1.2px), radial-gradient(#bfe6ff 0.6px, transparent 1px); background-size: 23px 29px, 37px 31px; background-position: 0 0, 11px 7px; -webkit-mask-image: radial-gradient(120% 120% at 100% 100%, #000 10%, transparent 75%); mask-image: radial-gradient(120% 120% at 100% 100%, #000 10%, transparent 75%); opacity: 0; animation: pl-grain-in 1.2s .15s ease-out forwards, pl-grain-drift 6s linear infinite; transition: opacity .8s ease; will-change: transform, opacity; }
+.preloader.is-live::before { animation: pl-grain-drift 6s linear infinite; opacity: 0; }
+.preloader.is-on::before { display: none; }
+@keyframes pl-grain-in { to { opacity: .3; } }
+@keyframes pl-grain-drift { to { transform: translate3d(46px, 0, 0); } }
+.pl-lip { position: absolute; left: -12%; right: -12%; top: calc(100% - 1px); height: 16vh; background: var(--ink); border-radius: 0 0 50% 50% / 0 0 100% 100%; pointer-events: none; }
 .pl-tag { position: absolute; left: 0; right: 0; top: 62%; margin: 0; text-align: center; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted-d); opacity: 0; visibility: hidden; transform: translateY(10px); }
 .pl-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 34px; display: flex; align-items: center; gap: 24px; font-size: 11.5px; letter-spacing: .22em; color: #6f8aa0; }
 .pl-bar { position: relative; flex: 1; height: 1px; background: #ffffff1a; }

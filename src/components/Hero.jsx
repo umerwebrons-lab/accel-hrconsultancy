@@ -61,7 +61,7 @@ export default function Hero({ ready = true }) {
     const LINK = 128
     const tick = (t) => {
       raf = requestAnimationFrame(tick)
-      if (!visible || document.hidden) { last = t; return }
+      if (!visible || document.hidden || document.documentElement.classList.contains('pl-active')) { last = t; return }
       const dt = Math.min(t - last, 40) / 16.7; last = t
       const { x: mx, y: my } = mouse.current
       ctx.clearRect(0, 0, w, h)
