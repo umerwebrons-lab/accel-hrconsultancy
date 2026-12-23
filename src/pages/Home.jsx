@@ -11,6 +11,7 @@ import Testimonials from '../components/Testimonials'
 import Team from '../components/Team'
 import Contact from '../components/Contact'
 import Band from '../components/Band'
+import Lifecycle from '../components/Lifecycle'
 
 export default function Home({ ready }) {
   return (
@@ -24,6 +25,7 @@ export default function Home({ ready }) {
       <Services />
       <Process />
       <WhyUs />
+      <Lifecycle />
       <Band dark reverse words={['Headhunting', 'Manpower', 'Psychometrics', 'HRMS', 'Onboarding', 'Restructuring']} />
       <Global />
       <Testimonials />

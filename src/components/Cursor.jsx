@@ -24,7 +24,7 @@ export default function Cursor() {
       r.classList.toggle('is-label', !!text)
       r.classList.toggle('is-field', !!t && /INPUT|TEXTAREA|LABEL/.test(t.tagName))
       label.current.textContent = text
-      const dark = e.target.closest?.('.hero, .stats, .why, .global, .contact, .footer, .menu, .band--dark, .page-hero, .sec--ink, .side-cta, .header, .xc')
+      const dark = e.target.closest?.('.hero, .stats, .why, .global, .contact, .footer, .menu, .band--dark, .page-hero, .sec--ink, .side-cta, .header, .xc, .cyc-panel')
       document.documentElement.classList.toggle('cursor-on-dark', !!dark)
     }
     const down = () => r.classList.add('is-down')
