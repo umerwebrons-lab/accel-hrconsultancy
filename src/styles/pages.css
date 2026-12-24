@@ -146,8 +146,8 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
 /* ---------- Blog ---------- */
 .read-bar { position: fixed; left: 0; top: 0; width: 100%; height: 3px; z-index: 150; background: linear-gradient(90deg, var(--sky), var(--brand)); transform: scaleX(0); transform-origin: left; }
 .article { padding-top: clamp(40px, 5vw, 70px); }
-.article-cover { max-width: 1156px; margin: 0 auto clamp(36px, 5vw, 64px); border-radius: var(--radius); overflow: hidden; background: var(--mist); }
-.article-cover img { width: 100%; height: auto; }
+.article-cover { max-width: 1156px; margin: 0 auto clamp(36px, 5vw, 64px); aspect-ratio: 1200 / 628; border-radius: var(--radius); overflow: hidden; background: #eef4f8; border: 1px solid #dce7ee; box-shadow: 0 30px 60px -36px #0b254040; }
+.article-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .blog-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; margin-bottom: 36px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips--tabs { margin-bottom: 28px; }
@@ -160,9 +160,11 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
 .post-card { min-width: 0; background: #fff; border: 1px solid #dce7ee; border-radius: var(--radius); overflow: hidden; transition: box-shadow .4s, translate .5s var(--ease), border-color .4s; }
 .post-card:hover { border-color: #9fcbe8; box-shadow: 0 28px 56px #0b25401f; translate: 0 -6px; }
 .post-card > a { display: flex; flex-direction: column; height: 100%; }
-.post-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink-2); }
-.post-media > img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.post-card:hover .post-media > img { transform: scale(1.05); }
+/* Thumbnails are 1200x628 designs with centred titles: show them whole, never cropped. */
+.post-media { aspect-ratio: 1200 / 628; overflow: hidden; background: #eef4f8; border-bottom: 1px solid #e3edf3; }
+.post-media > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.post-card:hover .post-media > img { transform: scale(1.035); }
+.post-media > .cover-fallback { border: 0; }
 .cover-fallback { display: grid; place-items: center; align-content: center; gap: 14px; width: 100%; height: 100%; background: radial-gradient(circle at 80% 10%, #1b5c93, transparent 60%), linear-gradient(150deg, #0b3a63, #060d17); color: var(--ice); }
 .cover-fallback img { width: 54px; }
 .cover-fallback b { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
@@ -173,9 +175,9 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
 .post-excerpt { color: var(--muted); font-size: 14.5px; line-height: 1.7; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .post-more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--deep); }
 .post-card.is-feature { margin-bottom: 22px; }
-.post-card.is-feature > a { display: grid; grid-template-columns: 1.2fr 1fr; }
-.post-card.is-feature .post-media { aspect-ratio: auto; min-height: 340px; }
-.post-card.is-feature .post-body { justify-content: center; padding: clamp(28px, 4vw, 56px); }
+.post-card.is-feature > a { display: grid; grid-template-columns: 1.35fr 1fr; }
+.post-card.is-feature .post-media { aspect-ratio: 1200 / 628; height: 100%; border-bottom: 0; border-right: 1px solid #e3edf3; }
+.post-card.is-feature .post-body { justify-content: center; padding: clamp(28px, 3.4vw, 48px); }
 .post-card.is-feature :is(h2, h3) { font-size: clamp(24px, 2.6vw, 36px); }
 .post-card.is-feature .post-more { margin-top: 8px; }
 .empty { padding: 40px 0; text-align: center; color: var(--muted); }
@@ -217,7 +219,7 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
   .toc ul { display: none; padding-bottom: 14px; }
   .toc.is-open ul { display: block; }
   .toc.is-open button svg { transform: rotate(180deg); }
-  .post-card.is-feature .post-media { aspect-ratio: 16 / 9; min-height: 0; }
+  .post-card.is-feature .post-media { height: auto; border-right: 0; border-bottom: 1px solid #e3edf3; }
 }
 @media (max-width: 680px) {
   .cards, .cards--3, .cards--4, .post-grid, .facts, .checks { grid-template-columns: minmax(0, 1fr); }
