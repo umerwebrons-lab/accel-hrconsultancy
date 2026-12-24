@@ -12,8 +12,6 @@ export default function Blog({ data }) {
   const topics = ['All', ...new Set(data.map((p) => p.topic))]
   const q = query.trim().toLowerCase()
   const list = data.filter((p) => (topic === 'All' || p.topic === topic) && (!q || `${p.title} ${p.excerpt}`.toLowerCase().includes(q)))
-  const feature = topic === 'All' && !q ? list[0] : null
-  const rest = feature ? list.slice(1) : list
 
   return (
     <>
@@ -32,10 +30,9 @@ export default function Blog({ data }) {
             </label>
           </div>
           <p className="sr-only" role="status">{list.length} articles</p>
-          {feature && <PostCard post={feature} feature headingLevel={2} />}
-          <div className="post-grid">{rest.map((p, i) => <PostCard key={p.slug} post={p} hidden={i >= count} headingLevel={2} />)}</div>
+          <div className="post-grid">{list.map((p, i) => <PostCard key={p.slug} post={p} hidden={i >= count} eager={i < 3} headingLevel={2} />)}</div>
           {!list.length && <p className="empty">No articles match that search.</p>}
-          {rest.length > count && (
+          {list.length > count && (
             <div className="center">
               <button type="button" className="btn btn--blue" onClick={() => setCount(count + STEP)}>Load more articles</button>
             </div>

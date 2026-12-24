@@ -174,12 +174,6 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
 .post-card :is(h2, h3) { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -.018em; line-height: 1.35; }
 .post-excerpt { color: var(--muted); font-size: 14.5px; line-height: 1.7; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .post-more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--deep); }
-.post-card.is-feature { margin-bottom: 22px; }
-.post-card.is-feature > a { display: grid; grid-template-columns: 1.35fr 1fr; }
-.post-card.is-feature .post-media { aspect-ratio: 1200 / 628; height: 100%; border-bottom: 0; border-right: 1px solid #e3edf3; }
-.post-card.is-feature .post-body { justify-content: center; padding: clamp(28px, 3.4vw, 48px); }
-.post-card.is-feature :is(h2, h3) { font-size: clamp(24px, 2.6vw, 36px); }
-.post-card.is-feature .post-more { margin-top: 8px; }
 .empty { padding: 40px 0; text-align: center; color: var(--muted); }
 
 /* ---------- Clients, offices, forms ---------- */
@@ -209,7 +203,7 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
   .post-grid, .cards--3 { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 999px) {
-  .split, .faq-grid, .reading, .page-hero.has-image .page-hero-grid, .post-card.is-feature > a { grid-template-columns: minmax(0, 1fr); }
+  .split, .faq-grid, .reading, .page-hero.has-image .page-hero-grid { grid-template-columns: minmax(0, 1fr); }
     .reading { gap: 28px; }
   .reading-side { position: static; max-height: none; display: block; }
   .reading-side .side-cta { display: none; }
@@ -219,7 +213,6 @@ a.info:hover { border-color: #9fcbe8; box-shadow: 0 24px 50px #0b25401a; transla
   .toc ul { display: none; padding-bottom: 14px; }
   .toc.is-open ul { display: block; }
   .toc.is-open button svg { transform: rotate(180deg); }
-  .post-card.is-feature .post-media { height: auto; border-right: 0; border-bottom: 1px solid #e3edf3; }
 }
 @media (max-width: 680px) {
   .cards, .cards--3, .cards--4, .post-grid, .facts, .checks { grid-template-columns: minmax(0, 1fr); }
