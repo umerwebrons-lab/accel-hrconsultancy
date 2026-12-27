@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { ArrowUpRight, Award, Hourglass, Layers, ScanSearch, UsersRound } from 'lucide-react'
 import { url } from '../lib/url'
 import PageHero from '../components/PageHero'
 import Eyebrow from '../components/Eyebrow'
@@ -12,11 +12,11 @@ import { PhotoSplit } from '../components/Photos'
 import { SHOW_PAGE_PHOTOS } from '../config'
 
 const REASONS = [
-  'It’s a firm headed by passionate and successful business leaders',
-  'We have highly skilled recruiters and consultants with strong domain experience',
-  'We have more than a decade of experience in this industry',
-  'We carefully research your recruitment requirements',
-  'Our services go beyond recruitment and we provide end-to-end human resource solutions',
+  { icon: Award, title: 'Led by proven business leaders', text: 'It’s a firm headed by passionate and successful business leaders.' },
+  { icon: UsersRound, title: 'Specialists in your sector', text: 'We have highly skilled recruiters and consultants with strong domain experience.' },
+  { icon: Hourglass, title: 'More than a decade in the industry', text: 'We have more than a decade of experience in this industry.' },
+  { icon: ScanSearch, title: 'Research before we recruit', text: 'We carefully research your recruitment requirements before the search begins.' },
+  { icon: Layers, title: 'HR support beyond hiring', text: 'Our services go beyond recruitment: we provide end-to-end human resource solutions.' },
 ]
 
 export default function AboutPage() {
@@ -50,15 +50,26 @@ export default function AboutPage() {
       </section>
       <Stats />
       <section className="sec sec--mist">
-        <div className="wrap">
-          <header className="block-head">
+        <div className="wrap partner">
+          <header className="partner-head">
             <Eyebrow>Why partner with us</Eyebrow>
             <h2 className="h-sec">Why partner with Accel Human Resource Consultants</h2>
-            <div className="block-intro">
+            <div className="partner-intro">
               <p>While recruitment is one of the driving forces at Accel, it is not the only one. We go beyond that and provide our clients with orientation, training, and complete HRMS solutions to make the transition of the selected candidates into your organization as smooth as possible. Our recruiters also help job seekers in finding the right job that matches their skillset by refining their resume and interview skills.</p>
             </div>
+            <a className="btn btn--blue" href="#contact">Talk to our team <ArrowUpRight size={16} /></a>
           </header>
-          <ul className="checks" data-anim="stagger">{REASONS.map((r) => <li key={r}><Check size={16} />{r}</li>)}</ul>
+          <ul className="partner-list" data-anim="stagger">
+            {REASONS.map(({ icon: Icon, title, text }) => (
+              <li className="partner-item" key={title}>
+                <span className="partner-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <About />
