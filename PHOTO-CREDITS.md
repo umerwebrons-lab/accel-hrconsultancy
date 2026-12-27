@@ -19,7 +19,7 @@ Photos in `public/media/photo/` are from Pexels, free for commercial use under t
 - about: https://www.pexels.com/photo/7698712/
 - services: https://www.pexels.com/photo/7433827/
 - clients: https://www.pexels.com/photo/3874034/
-- contact: https://www.pexels.com/photo/8853403/
+- contact: https://www.pexels.com/photo/5673488/
 - openings: https://www.pexels.com/photo/7643786/
 - apply: https://www.pexels.com/photo/4342496/
 - post-job: https://www.pexels.com/photo/5439447/

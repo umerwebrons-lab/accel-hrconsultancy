@@ -15,7 +15,7 @@ const maps = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURI
 export default function ContactUs() {
   return (
     <>
-      <PageHero compact photo="contact" crumbs={[{ label: 'Contact' }]} eyebrow="Let’s get in touch" title="Reliable human resource consultants" accent="in the UAE and GCC." />
+      <PageHero compact photo="contact" crumbs={[{ label: 'Contact' }]} eyebrow="Let’s get in touch" title="Human resource consultants" accent="in the UAE and GCC." />
       <section className="contact" id="contact">
         <div className="grain" />
         <div className="wrap contact-grid">

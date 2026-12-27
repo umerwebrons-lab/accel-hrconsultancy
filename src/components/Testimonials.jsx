@@ -80,7 +80,7 @@ export default function Testimonials() {
                   </blockquote>
                   <figcaption className="tm-person">
                     <span className="tm-avatar" aria-hidden="true">{initials(x.name)}</span>
-                    <span><b>{x.name}</b><small>{x.role} · {x.org}</small></span>
+                    <span><b>{x.name}</b><small>{[x.role, x.org].filter(Boolean).join(' · ')}</small></span>
                   </figcaption>
                 </figure>
               ))}

@@ -19,7 +19,7 @@ export const ALT = {
   about: 'Accel-style consulting team in a working session',
   services: 'HR consultants advising a client',
   clients: 'Handshake with a new client',
-  contact: 'Consultant welcoming a client to a meeting',
+  contact: 'Consultant shaking hands with a client across an office desk',
   openings: 'Job interview in a high-rise office',
   apply: 'Candidate meeting recruiters',
   'post-job': 'Employer briefing a recruiter on a role',

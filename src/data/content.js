@@ -163,6 +163,11 @@ export const testimonials = [
     org: 'Dun & Bradstreet',
   },
   {
+    quote: 'We are always pleased with the quality of Accel service and ongoing support from their side. The team is reliable, flexible, and always willing to go the extra mile to meet our recruitment needs. We are happy with our collaboration and look forward to continuing our partnership.',
+    name: 'HR Director',
+    org: 'Steelena',
+  },
+  {
     quote: 'I had the pleasure of working with Sashi as my HR consultant, and I can’t recommend her highly enough. From our first interaction, she demonstrated exceptional professionalism and a genuine kindness that made the entire process comfortable and enjoyable. … I highly recommend Accel and Priya for anyone seeking a reliable and supportive recruitment experience.',
     name: 'Ms. Samra',
     role: 'Candidate',
@@ -181,7 +186,6 @@ export const leadership = [
 export const team = [
   t('evita', 'Evita', 'Recruitment & Operations Manager'),
   t('ankur', 'Ankur', 'Business Manager'),
-  t('nikita-botre', 'Nikita Botre', 'Country Head - India'),
   t('rupesh-udamle', 'Rupesh Udamle', 'Principal Consultant'),
   t('amandeep-kaur', 'Amandeep Kaur', 'Head of Consulting'),
   t('kamal-bassi', 'Kamal Bassi', 'Corporate Legal Manager'),
