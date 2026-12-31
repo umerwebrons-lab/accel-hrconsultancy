@@ -1,4 +1,4 @@
-import { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileText, Globe, Handshake, Network, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileSignature, Globe, Handshake, Network, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import { services } from '../data/content'
 import PageHero from '../components/PageHero'
 import Eyebrow from '../components/Eyebrow'
@@ -11,11 +11,10 @@ import ServiceTile from '../components/ServiceTile'
 import { IndustryExplorer } from '../components/Photos'
 import { SHOW_PAGE_PHOTOS } from '../config'
 
-const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileText, Globe, Handshake, Network, ShieldCheck, Sparkles, Users }
+const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileSignature, Globe, Handshake, Network, ShieldCheck, Sparkles, Users }
 const ALL = [
   ...services,
   { icon: 'Handshake', title: 'HR Outsourcing', href: '/services/outsourcing/', tag: 'Outsourcing', text: 'End-to-end HR outsourcing services for startups, SMEs and enterprises in Dubai and across the UAE.' },
-  { icon: 'FileText', title: 'Resume Services', href: '/services/resume/', tag: 'Candidates', text: 'Expert-written, ATS-friendly resumes with the right keywords, structure and formatting.' },
 ]
 const INDUSTRIES = ['IT Outsourcing', 'Financial Services', 'Engineering', 'Estate Assistant', 'e-Commerce Assistant', 'Healthcare', 'Creative', 'Education & Training', 'Legal Services', 'Warehousing Services', 'Hospitality & Tourism', 'Administrative Support']
 

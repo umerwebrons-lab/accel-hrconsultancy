@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone } from 'lucide-react'
 import { contact, offices } from '../data/content'
 import PageHero from '../components/PageHero'
 import EnquiryForm from '../components/EnquiryForm'
+import ContactArt from '../components/ContactArt'
 import { ALT, photo } from '../data/photos'
 import { SHOW_PAGE_PHOTOS } from '../config'
 
@@ -27,14 +28,14 @@ export default function ContactUs() {
               <li><Phone size={18} /><a href={contact.phoneUAEHref}>UAE {contact.phoneUAE}</a></li>
               <li><Phone size={18} /><a href={contact.phoneINHref}>India {contact.phoneIN}</a></li>
             </ul>
-            {SHOW_PAGE_PHOTOS && <figure className="contact-photo"><img src={photo('contact')} alt={ALT.contact} loading="lazy" /></figure>}
+            <figure className="contact-photo contact-art"><ContactArt /></figure>
           </div>
           <EnquiryForm />
         </div>
       </section>
       <section className="sec sec--mist">
         <div className="wrap">
-          <h2 className="h-sec">Accel HR Consultancy locations</h2>
+          <h2 className="h-sec">Accel HR locations</h2>
           <div className="office-row">
             {LOCATIONS.map((o) => (
               <article className={`office-light ${SHOW_PAGE_PHOTOS ? 'has-photo' : ''}`} key={o.title}>

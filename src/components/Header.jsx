@@ -10,7 +10,6 @@ const MENUS = {
   services: [
     ...services.map((s) => ({ title: s.title, href: s.href, note: s.tag })),
     { title: 'HR Outsourcing', href: '/services/outsourcing/', note: 'Outsourcing' },
-    { title: 'Resume Services', href: '/services/resume/', note: 'Candidates' },
   ],
   locations,
   careers,

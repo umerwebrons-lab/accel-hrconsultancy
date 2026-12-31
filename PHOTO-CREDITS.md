@@ -15,11 +15,13 @@ Photos in `public/media/photo/` are from Pexels, free for commercial use under t
 - psychometric-assessments: https://www.pexels.com/photo/5668869/
 - recruitment: https://www.pexels.com/photo/4344878/
 - outsourcing: https://www.pexels.com/photo/8550848/
-- resume: https://www.pexels.com/photo/5989943/
 - about: https://www.pexels.com/photo/7698712/
 - services: https://www.pexels.com/photo/7433827/
 - clients: https://www.pexels.com/photo/3874034/
 - contact: https://www.pexels.com/photo/5673488/
+- employer-of-record: https://www.pexels.com/photo/7821913/
+- employer-of-record-2: https://www.pexels.com/photo/4427611/
+- employer-of-record-3: https://www.pexels.com/photo/5816299/
 - openings: https://www.pexels.com/photo/7643786/
 - apply: https://www.pexels.com/photo/4342496/
 - post-job: https://www.pexels.com/photo/5439447/

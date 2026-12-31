@@ -3,6 +3,7 @@ export const READING = {
   '/services/career-support/': ['resume-checklist-dubai', 'dubai-job-interview-preparation', 'get-a-job-in-dubai'],
   '/services/employee-handbook/': ['uae-hr-policies', 'leave-types-uae', 'working-hours-uae'],
   '/services/employee-reference-check/': ['experience-letter-uae', 'probation-period-uae', 'uae-employee-onboarding-checklist'],
+  '/services/employer-of-record/': ['uae-visa-sponsorship', 'wage-protection-system-wps-works-in-uae', 'calculate-gratuity-uae'],
   '/services/headhunting/': ['lateral-hiring', 'why-companies-trust-recruitment-agencies', 'choosing-a-recruitment-agency-uae'],
   '/services/hrms-consulting/': ['hr-software', 'employee-self-service-ess', 'wage-protection-system-wps-works-in-uae'],
   '/services/international-recruitment/': ['uae-work-visa', 'uae-visa-sponsorship', 'uae-labour-card'],
@@ -35,7 +36,6 @@ const page = {
   outsourcing: ['/services/outsourcing/', 'HR outsourcing'],
   policies: ['/services/policies-procedures/', 'HR policies and procedures'],
   career: ['/services/career-support/', 'Career support services'],
-  resume: ['/services/resume/', 'Resume writing services'],
   openings: ['/current-openings/', 'Current job openings'],
 }
 
@@ -46,7 +46,7 @@ export function serviceLinks(slug, topic) {
   else if (/riyadh|kharj|buraydah|khamis|abha|jazan|mecca|medina|najran|tabuk|taif|yanbu|jeddah/.test(slug)) keys.push('riyadh')
   else if (/abu-dhabi/.test(slug)) keys.push('abudhabi')
   else if (topic !== 'UAE HR & Law') keys.push('dubai')
-  if (topic === 'Careers') keys.push('openings', 'resume', 'career')
+  if (topic === 'Careers') keys.push('openings', 'career')
   else if (topic === 'Recruitment') keys.push('recruitment', 'headhunting', 'manpower')
   else keys.push('outsourcing', 'policies', 'dubai')
   return keys.slice(0, 4).map((k) => page[k])

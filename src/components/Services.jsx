@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { BookOpen, Brain, Briefcase, Circle, Compass, Cpu, Crosshair, FileCheck, Globe, Network, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { BookOpen, Brain, Briefcase, Circle, Compass, Cpu, Crosshair, FileCheck, FileSignature, Globe, Network, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import { services } from '../data/content'
 import ServiceTile from './ServiceTile'
 import Eyebrow from './Eyebrow'
 import Lines from './Lines'
 
-const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, Globe, Network, ShieldCheck, Sparkles, Users }
+const ICONS = { BookOpen, Brain, Briefcase, Compass, Cpu, Crosshair, FileCheck, FileSignature, Globe, Network, ShieldCheck, Sparkles, Users }
 
 export default function Services() {
   const ref = useRef(null)
@@ -51,7 +51,7 @@ export default function Services() {
             <Lines as="h2" className="h-lg" lines={['Tailored HR solutions', <span key="a" className="accent-ink">for every business need.</span>]} />
           </div>
           <div className="svc-meta" data-anim="fade">
-            <p>Twelve specialist services, one accountable partner. From the first job brief to a fully restructured organisation.</p>
+            <p>Thirteen specialist services, one accountable partner. From the first job brief to a fully restructured organisation.</p>
             <div className="svc-count" aria-hidden="true">
               <b>{String(idx).padStart(2, '0')}</b> / {String(services.length).padStart(2, '0')}
               <span className="svc-bar"><i /></span>

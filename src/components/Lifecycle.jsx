@@ -14,7 +14,7 @@ const CHAPTERS = [
     key: 'find', label: 'Find', Icon: Compass, title: 'Find people worth meeting.',
     text: 'Permanent, contract and mass hiring, plus headhunting for the senior roles that never reach a job board. We search wider than the people already looking.',
     outcome: 'A shortlist you can trust.',
-    links: [['Recruitment', '/services/recruitment/'], ['Headhunting', '/services/headhunting/'], ['Manpower', '/services/manpower/']],
+    links: [['Recruitment', '/services/recruitment/'], ['Headhunting', '/services/headhunting/'], ['Manpower', '/services/manpower/'], ['EOR', '/services/employer-of-record/']],
   },
   {
     key: 'assess', label: 'Assess', Icon: ShieldCheck, title: 'Know before you make the offer.',

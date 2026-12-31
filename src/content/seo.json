@@ -55,10 +55,6 @@
   "title": "Clients",
   "description": "As our work experience spans over a decade, we have successfully helped organizations across various industries in fulfilling their HR needs. From medical and"
  },
- "/services/resume/": {
-  "title": "Resume Services",
-  "description": "Resume Services Call Us Now Choose your Category and Start Today! Get a competitive edge with a resume that highlights your strengths. Get our experts to"
- },
  "/current-openings/": {
   "title": "Current Openings",
   "description": "You can search for jobs and apply through the Apply for Jobs webpage. The Accel HR Consultants only reviews applications submitted through this website. Click"
@@ -354,5 +350,9 @@
  "/recruitment-agencies-in-uae/": {
   "title": "Best Recruitment Agencies in UAE – Top Hiring Companies 2025",
   "description": "The UAE is one of the fastest-growing business hubs in the world. Every year, thousands of companies set up their operations here—but their biggest challenge"
+ },
+ "/services/employer-of-record/": {
+  "title": "Employer of Record (EOR) Services in UAE, KSA & India",
+  "description": "Hire in the UAE, Saudi Arabia and India without a local entity. Accel acts as your Employer of Record: contracts, visas, payroll, WPS and compliance handled."
  }
 }

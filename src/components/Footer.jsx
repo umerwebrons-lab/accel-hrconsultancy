@@ -53,7 +53,6 @@ export default function Footer() {
             <ul className="footer-services">
               {services.map((s) => <li key={s.title}><a href={url(s.href)}>{s.title}</a></li>)}
               <li><a href={url('/services/outsourcing/')}>HR Outsourcing</a></li>
-              <li><a href={url('/services/resume/')}>Resume Services</a></li>
             </ul>
           </div>
           <div>

@@ -1,5 +1,5 @@
 import {
-  ArrowUpRight, BookOpen, Brain, Briefcase, Building2, Compass, Cpu, Crosshair, FileCheck, FileText, Globe, Handshake,
+  ArrowUpRight, BookOpen, Brain, Briefcase, Building2, Compass, Cpu, Crosshair, FileCheck, FileSignature, Globe, Handshake,
   MapPin, MessageCircle, Network, Newspaper, PenLine, Search, SearchX, Send, ShieldCheck, Sparkles, UserRound, Users,
 } from 'lucide-react'
 import { url } from '../lib/url'
@@ -9,9 +9,9 @@ import { SHOW_PAGE_BANNERS } from '../config'
 // Icon for the emblem, looked up by the page's photo key.
 const ICONS = {
   about: Building2, services: Briefcase, clients: Handshake, contact: MessageCircle, blog: Newspaper,
-  apply: Send, 'post-job': PenLine, openings: Search, resume: FileText, outsourcing: Handshake,
+  apply: Send, 'post-job': PenLine, openings: Search, outsourcing: Handshake,
   dubai: MapPin, 'abu-dhabi': MapPin, riyadh: MapPin, dammam: MapPin, india: MapPin,
-  'career-support': Compass, 'employee-handbook': BookOpen, 'employee-reference-check': ShieldCheck, headhunting: Crosshair,
+  'career-support': Compass, 'employee-handbook': BookOpen, 'employee-reference-check': ShieldCheck, 'employer-of-record': FileSignature, headhunting: Crosshair,
   'hrms-consulting': Cpu, 'international-recruitment': Globe, manpower: Users, 'orientation-program': Sparkles,
   'organization-restructuring': Network, 'policies-procedures': FileCheck, 'psychometric-assessments': Brain, recruitment: UserRound,
 }

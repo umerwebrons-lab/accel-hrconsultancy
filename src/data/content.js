@@ -38,7 +38,6 @@ export const careers = [
   { title: 'Current openings', note: 'Browse roles', href: '/current-openings/' },
   { title: 'Apply for jobs', note: 'Send us your CV', href: '/apply-for-jobs/' },
   { title: 'Post a job', note: 'For employers', href: '/post-a-job/' },
-  { title: 'Resume services', note: 'ATS-ready CVs', href: '/services/resume/' },
 ]
 
 export const clients = [
@@ -62,7 +61,7 @@ export const expertise = [
     no: '02',
     href: '/services/hrms-consulting/',
     kicker: 'Build your foundation',
-    title: 'HR Consultancy',
+    title: 'Accel HR',
     text: 'Expert support in employee policies, compliance and HR strategy: the people-first systems that turn a growing workforce into a thriving business.',
     icon: 'Building2',
     points: ['Policies & procedures', 'Employee handbook', 'HRMS consulting'],
@@ -90,6 +89,7 @@ export const stats = [
 export const services = [
   { icon: 'Briefcase', title: 'Recruitment Services', href: '/services/recruitment/', text: 'End-to-end hiring solutions for diverse industries.', tag: 'Recruitment' },
   { icon: 'Cpu', title: 'HRMS Consulting Services', href: '/services/hrms-consulting/', text: 'Expert solutions for optimizing Human Resource Management Systems.', tag: 'HR Technology' },
+  { icon: 'FileSignature', title: 'Employer of Record (EOR)', href: '/services/employer-of-record/', text: 'Hire in the UAE, KSA and India without a local entity. We act as the legal employer while you manage the work.', tag: 'Global Employment' },
   { icon: 'BookOpen', title: 'Employee Handbook', href: '/services/employee-handbook/', text: 'Comprehensive manuals outlining workplace policies and employee expectations.', tag: 'HR Consulting' },
   { icon: 'ShieldCheck', title: 'Employees Reference Check', href: '/services/employee-reference-check/', text: "Thorough verification of candidates' professional backgrounds and references.", tag: 'Screening' },
   { icon: 'Crosshair', title: 'Headhunting Services', href: '/services/headhunting/', text: 'Targeted recruitment of top-tier talent for specialized roles.', tag: 'Executive Search' },
@@ -110,7 +110,7 @@ export const process = [
 ]
 
 export const reasons = [
-  { title: 'Cost effective', note: 'Save up to 75%' },
+  { title: 'Faster turnaround time', note: 'Quick, focused shortlists' },
   { title: 'Highest quality staff', note: 'Rigorously screened' },
   { title: 'Premium client services', note: 'Personal, responsive service' },
   { title: 'Transparent pricing', note: 'No hidden costs' },
@@ -196,7 +196,6 @@ export const team = [
   t('surya-dileep', 'Surya Dileep', 'Sr. Talent Acquisition Consultant'),
   t('aayushi-grover', 'Aayushi Grover', 'Sr. Recruitment Specialist'),
   t('priyanka-roy', 'Priyanka Roy', 'Sr. Recruitment Consultant'),
-  t('ritika-varshney', 'Ritika Varshney', 'Sr. Recruitment Consultant'),
   t('simran', 'Simran', 'Recruitment Consultant'),
   t('madhuri-vanga', 'Madhuri Vanga', 'Recruitment Consultant'),
   t('nikita-gupta', 'Nikita Gupta', 'Senior Executive Recruiter'),

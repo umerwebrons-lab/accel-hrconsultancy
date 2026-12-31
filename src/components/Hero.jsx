@@ -237,7 +237,7 @@ export default function Hero({ ready = true }) {
 
         <div className="hero-content">
           <h1 className="lines">
-            <span className="eyebrow eyebrow--light"><i className="dot" />Recruitment agency &amp; HR consultancy in Dubai, UAE</span>{' '}
+            <span className="eyebrow eyebrow--light"><i className="dot" />Executive search &amp; HR consulting in India and UAE</span>{' '}
             <span className="sr-only">People. Potential. Accelerated.</span>
             <span className="ln" aria-hidden="true"><span className="ln-i">{split('People.')}</span></span>
             <span className="ln" aria-hidden="true"><span className="ln-i">{split('Potential.')}</span></span>
@@ -270,7 +270,7 @@ export default function Hero({ ready = true }) {
           <div className="hero-card-in"><b>3,000+</b><span>Successful placements</span></div>
         </div>
         <div className="hero-card hero-card--2" aria-hidden="true">
-          <div className="hero-card-in"><b>17</b><span>Countries delivered</span></div>
+          <div className="hero-card-in"><b>20+</b><span>Countries delivered</span></div>
         </div>
         <div className="hero-card hero-card--3" aria-hidden="true">
           <div className="hero-card-in hero-card-pill"><i className="live" />98% success rate</div>
@@ -310,7 +310,7 @@ export default function Hero({ ready = true }) {
             <span className="ln"><span className="ln-i">Our expertise.</span></span>
             <span className="ln"><span className="ln-i accent">Let&apos;s accelerate.</span></span>
           </h2>
-          <p>Recruitment and HR consulting across the UAE, GCC and beyond. Building meaningful partnerships since 2013.</p>
+          <p>Executive search and HR consulting across the UAE, GCC and beyond. Building meaningful partnerships since 2013.</p>
           <a className="btn btn--ice" href="#expertise">Explore our expertise <ArrowDown size={16} /></a>
         </div>
 
