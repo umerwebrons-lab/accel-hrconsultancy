@@ -42,8 +42,8 @@ Run `npm run deploy:pages`. It builds for the `/accel-hrconsultancy/` sub-path, 
 ### Hostinger (production, automatic)
 Push to `main` (from VS Code or anywhere else). `.github/workflows/deploy.yml` builds and checks the site, then commits the result to the `hostinger` branch, which Hostinger puts on accel-hrconsulting.com. A build that fails its checks is never published. Don't edit the `hostinger` branch by hand.
 
-### Contact form email (SMTP)
-`contact.php` reads its SMTP settings from `domains/accel-hrconsulting.com/accel-mail-config.php` on the server, next to `public_html`. The format is in `docs/accel-mail-config.example.php`; never commit the filled-in file. While it is empty, or if the SMTP server refuses, mail goes out through PHP's `mail()`. Failures are logged beside it in `accel-mail.log`.
+### Contact form email (Brevo or SMTP)
+`contact.php` reads its mail settings (a Brevo API key, or an SMTP login) from `domains/accel-hrconsulting.com/accel-mail-config.php` on the server, next to `public_html`. The format is in `docs/accel-mail-config.example.php`; never commit the filled-in file. While it is empty, or if the mail service refuses, mail goes out through PHP's `mail()`. Failures are logged beside it in `accel-mail.log`.
 
 ## Assets
 - Client logos and team photos come from the current Accel website.

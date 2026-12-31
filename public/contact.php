@@ -1,9 +1,9 @@
 <?php
 // Accel HR: form handler for Hostinger shared hosting.
 // Handles the consultation form, job applications (with CV) and employer vacancies.
-// Sends through SMTP using accel-mail-config.php, which sits on the server next to
-// public_html (see docs/accel-mail-config.example.php). Without it, or if the SMTP
-// server refuses, the message goes out through PHP's mail() so no enquiry is lost.
+// Sends through SMTP or Brevo using accel-mail-config.php, which sits on the server next
+// to public_html (see docs/accel-mail-config.example.php). Without it, or if the mail
+// service refuses, the message goes out through PHP's mail() so no enquiry is lost.
 
 use PHPMailer\PHPMailer\PHPMailer;
 
@@ -18,6 +18,7 @@ header('Cache-Control: no-store');
 const RECIPIENT = 'hello@accelhrc.com';
 const FROM_ADDRESS = 'no-reply@accel-hrconsulting.com';
 const MAX_CV_BYTES = 5 * 1024 * 1024;
+const BREVO_URL = 'https://api.brevo.com/v3/smtp/email';
 const PRIVATE_DIR = __DIR__ . '/..';
 const LIMIT_PER_VISITOR = 8;   // per 10 minutes
 const LIMIT_TOTAL = 100;       // per hour, all visitors together
@@ -166,7 +167,38 @@ $send = static function (bool $smtp) use ($config, $subject, $body, $email, $fir
     }
 };
 
+// Brevo's HTTPS API, the way the previous WordPress site sent its mail.
+$sendBrevo = static function () use ($config, $subject, $body, $email, $first, $last, $attachment): bool {
+    $data = [
+        'sender'      => ['name' => 'Accel HR Consultancy', 'email' => ($config['from'] ?? '') ?: RECIPIENT],
+        'to'          => [['email' => ($config['to'] ?? '') ?: RECIPIENT]],
+        'replyTo'     => ['email' => $email, 'name' => "$first $last"],
+        'subject'     => $subject,
+        'textContent' => $body,
+    ];
+    if ($attachment) {
+        $data['attachment'] = [['name' => $attachment[1], 'content' => base64_encode((string)file_get_contents($attachment[0]))]];
+    }
+    $curl = curl_init(BREVO_URL);
+    curl_setopt_array($curl, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => json_encode($data, JSON_INVALID_UTF8_SUBSTITUTE),
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Accept: application/json', 'api-key: ' . $config['brevo_api_key']],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT        => 30,
+    ]);
+    $answer = curl_exec($curl);
+    $status = (int)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    if ($status === 201 || $status === 202) {
+        return true;
+    }
+    $why = $answer === false ? curl_error($curl) : (string)(json_decode($answer, true)['message'] ?? '');
+    @error_log(date('c ') . "Brevo: $status $why\n", 3, PRIVATE_DIR . '/accel-mail.log');
+    return false;
+};
+
 $hasSmtp = !empty($config['host']) && !empty($config['username']) && !empty($config['password']);
-($hasSmtp && $send(true)) || $send(false)
+($hasSmtp && $send(true)) || (!empty($config['brevo_api_key']) && $sendBrevo()) || $send(false)
     ? reply(200, ['ok' => true])
     : reply(500, ['ok' => false, 'error' => 'Mail could not be sent.']);
