@@ -467,6 +467,10 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 .field input:focus + span, .field textarea:focus + span,
 .field input:not(:placeholder-shown) + span, .field textarea:not(:placeholder-shown) + span { transform: translateY(-11px) scale(.76); color: var(--sky); }
 .field input:focus::placeholder { color: #ffffff40; }
+/* Browsers paint autofilled fields white; an inset shadow is the only way to cover that. */
+.field input:-webkit-autofill, .field textarea:-webkit-autofill { -webkit-text-fill-color: #fff; caret-color: #fff; background-clip: padding-box; box-shadow: inset 0 0 0 100px #132234; transition: border-color .3s; }
+.field input:-webkit-autofill:focus, .field textarea:-webkit-autofill:focus { box-shadow: inset 0 0 0 100px #132234, 0 0 0 4px #6fcbff1f; }
+.field input:-webkit-autofill + span, .field textarea:-webkit-autofill + span { transform: translateY(-11px) scale(.76); color: var(--sky); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form-done { text-align: center; padding: 60px 10px; display: grid; justify-items: center; gap: 14px; }
 .form-done svg { color: var(--sky); }
