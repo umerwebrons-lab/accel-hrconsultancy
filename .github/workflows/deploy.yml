@@ -1,0 +1,50 @@
+# Every push to main: build the site and publish the result to the "hostinger" branch.
+# Hostinger watches that branch and puts it on accel-hrconsulting.com.
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: find public -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: npm run build
+      - name: Check the build before it goes live
+        run: |
+          test "$(find dist -name index.html | wc -l)" -ge 80
+          test -s dist/contact.php && test -s dist/.htaccess && test -s dist/404.html
+          ! grep -q 'Disallow: /$' dist/robots.txt
+      - name: Publish to the hostinger branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin hostinger; then
+            git worktree add -B hostinger ../live origin/hostinger
+          else
+            git worktree add --orphan -b hostinger ../live
+          fi
+          rsync -a --delete --exclude=/.git dist/ ../live/
+          cd ../live
+          git add -A -f
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          git push origin hostinger

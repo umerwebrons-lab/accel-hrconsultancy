@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# SMTP credentials stay on the server
+accel-mail-config.php
