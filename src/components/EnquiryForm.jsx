@@ -10,6 +10,13 @@ const BASE_FIELDS = [
   { name: 'phone', label: 'Telephone', type: 'tel', required: true, autoComplete: 'tel' },
 ]
 
+// type="url" rejects addresses without https://, so accept "example.com", "www.example.com" and full links.
+const WEBSITE = {
+  inputMode: 'url',
+  pattern: String.raw`\s*([a-zA-Z]+:\/\/)?([\p{L}\p{N}\-]+\.)+[\p{L}\p{N}\-]{2,}(:\d+)?([\/?#]\S*)?\s*`,
+  title: 'Enter a website address, such as www.example.com',
+}
+
 const FORMS = {
   contact: {
     title: 'Book a free consultation with us',
@@ -19,7 +26,7 @@ const FORMS = {
     fields: [
       ...BASE_FIELDS,
       { name: 'company', label: 'Company name', autoComplete: 'organization' },
-      { name: 'website', label: 'Website URL', type: 'url', required: true, autoComplete: 'url', placeholder: 'https://' },
+      { name: 'website', label: 'Website URL', required: true, autoComplete: 'url', placeholder: 'www.example.com', ...WEBSITE },
     ],
     message: { label: 'Comments / questions', required: true },
   },
@@ -107,7 +114,7 @@ export default function EnquiryForm({ kind = 'contact', headingLevel = 3 }) {
             <input type="hidden" name="kind" value={kind} />
             {form.fields.map((f) => (
               <label className="field" key={f.name}>
-                <input name={f.name} type={f.type || 'text'} required={f.required} autoComplete={f.autoComplete} placeholder={f.placeholder || ' '} />
+                <input name={f.name} type={f.type || 'text'} required={f.required} autoComplete={f.autoComplete} placeholder={f.placeholder || ' '} inputMode={f.inputMode} pattern={f.pattern} title={f.title} />
                 <span>{f.label}{f.required && <i aria-hidden="true"> *</i>}</span>
               </label>
             ))}
