@@ -28,7 +28,8 @@ scripts/prerender.mjs   writes one HTML file per URL, sitemap.xml, robots.txt, 4
 public/
   media/                logo, client logos, team photos, stock and blog images
   contact.php           form handler for Hostinger (enquiries, applications with CV, vacancies)
-  .htaccess             HTTPS, old-URL redirects, caching, compression
+  .htaccess             HTTPS, old-URL redirects, caching, compression, security headers
+  lib/phpmailer/        SMTP library used by contact.php
 ```
 
 To add a blog post: add `src/content/posts/<slug>.json`, an entry in `posts-index.json` and one in `seo.json`.
@@ -38,11 +39,11 @@ To add a blog post: add `src/content/posts/<slug>.json`, an entry in `posts-inde
 ### GitHub Pages (review link)
 Run `npm run deploy:pages`. It builds for the `/accel-hrconsultancy/` sub-path, hides the preview from search engines and publishes `dist/` to the `gh-pages` branch.
 
-### Hostinger shared hosting (production)
-1. Run `npm run build`.
-2. Upload the **contents** of `dist/` to `public_html/`, using the hPanel File Manager or FTP. Upload the contents, not the folder itself.
-3. The default build targets the domain root. For a sub-folder, set `BASE_PATH` when building.
-4. Contact form: `contact.php` sends to `hello@accelhrc.com`. Set `FROM_ADDRESS` in `contact.php` to a mailbox on the hosted domain so mail isn't rejected. If PHP mail is unavailable, the form falls back to opening the visitor's email app.
+### Hostinger (production, automatic)
+Push to `main` (from VS Code or anywhere else). `.github/workflows/deploy.yml` builds and checks the site, then commits the result to the `hostinger` branch, which Hostinger puts on accel-hrconsulting.com. A build that fails its checks is never published. Don't edit the `hostinger` branch by hand.
+
+### Contact form email (SMTP)
+`contact.php` reads its SMTP settings from `domains/accel-hrconsulting.com/accel-mail-config.php` on the server, next to `public_html`. The format is in `docs/accel-mail-config.example.php`; never commit the filled-in file. While it is empty, or if the SMTP server refuses, mail goes out through PHP's `mail()`. Failures are logged beside it in `accel-mail.log`.
 
 ## Assets
 - Client logos and team photos come from the current Accel website.
