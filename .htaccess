@@ -1,0 +1,58 @@
+# Accel HR: Apache config for Hostinger shared hosting
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # One address for the site
+  RewriteCond %{HTTP_HOST} ^(www\.accel-hrconsulting\.com|(www\.)?accelhrc\.com)$ [NC]
+  RewriteRule ^ https://accel-hrconsulting.com%{REQUEST_URI} [L,R=301]
+
+  # Hidden files (.git, .user.ini ...) and any PHP other than the form handler
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+  RewriteCond %{REQUEST_URI} !^/contact\.php$
+  RewriteRule \.(php\d?|phtml|phar)$ - [NC,R=404,L]
+
+  # Addresses used by the previous WordPress site that have no page of their own now
+  RewriteRule ^job-dashboard/?$ /post-a-job/ [L,R=301]
+  RewriteRule ^blogs/?$ /blog/ [L,R=301]
+  RewriteRule ^(feed|comments/feed)/?$ /blog/ [L,R=301]
+  RewriteRule ^(category|tag|author)/ /blog/ [L,R=301]
+  RewriteRule ^(sitemap_index|wp-sitemap|post-sitemap|page-sitemap)\.xml$ /sitemap.xml [L,R=301]
+  # Every page is a real file, so unknown addresses return a true 404 (no app fallback).
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Inline scripts are the pre-rendered page's own; the rest is Google Analytics and the office map.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
