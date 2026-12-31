@@ -40,7 +40,7 @@ To add a blog post: add `src/content/posts/<slug>.json`, an entry in `posts-inde
 Run `npm run deploy:pages`. It builds for the `/accel-hrconsultancy/` sub-path, hides the preview from search engines and publishes `dist/` to the `gh-pages` branch.
 
 ### Hostinger (production, automatic)
-Push to `main` (from VS Code or anywhere else). `.github/workflows/deploy.yml` builds and checks the site, then commits the result to the `hostinger` branch, which Hostinger puts on accel-hrconsulting.com. A build that fails its checks is never published. Don't edit the `hostinger` branch by hand.
+Push to `main` (from VS Code or anywhere else). `.github/workflows/deploy.yml` builds and checks the site, then commits the result to the `hostinger` branch, which Hostinger puts on accel-hrconsulting.com. A build that fails its checks is never published. Don't edit the `hostinger` branch by hand. To see which commit is live, open https://accel-hrconsulting.com/version.txt.
 
 ### Contact form email (Brevo or SMTP)
 `contact.php` reads its mail settings (a Brevo API key, or an SMTP login) from `domains/accel-hrconsulting.com/accel-mail-config.php` on the server, next to `public_html`. The format is in `docs/accel-mail-config.example.php`; never commit the filled-in file. While it is empty, or if the mail service refuses, mail goes out through PHP's `mail()`. Failures are logged beside it in `accel-mail.log`.

@@ -28,6 +28,7 @@ jobs:
       - run: npm run lint
       - run: find public -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: npm run build
+      - run: echo "${GITHUB_SHA::7}" > dist/version.txt  # shows which commit is live
       - name: Check the build before it goes live
         run: |
           test "$(find dist -name index.html | wc -l)" -ge 80
